@@ -90,7 +90,7 @@ public partial class MainWindow : Window
             case "dashboard": TxtPageTitle.Text = "Dashboard"; TxtPageSub.Text = "SELF-EVOLVING SECURITY INFRASTRUCTURE"; break;
             case "engine": TxtPageTitle.Text = "AI Engine"; TxtPageSub.Text = "PROVIDER · MODEL · KEYS"; break;
             case "deploy": TxtPageTitle.Text = "Deploy"; TxtPageSub.Text = "WSL2 · UBUNTU · ROXX STACK"; break;
-            case "arsenal": TxtPageTitle.Text = "Arsenal"; TxtPageSub.Text = "1,264 SKILL FILES · OFFLINE"; break;
+            case "arsenal": TxtPageTitle.Text = "Arsenal"; TxtPageSub.Text = "10,000+ SKILL FILES · OFFLINE"; break;
             case "hunt": TxtPageTitle.Text = "Hunt"; TxtPageSub.Text = "25-PHASE AUTONOMOUS ENGINE"; break;
             case "account": TxtPageTitle.Text = "Account"; TxtPageSub.Text = "LOCAL OPERATOR PROFILE"; break;
             case "logs": TxtPageTitle.Text = "Logs"; TxtPageSub.Text = "FULL CONSOLE OUTPUT"; break;
@@ -483,7 +483,7 @@ public partial class MainWindow : Window
         TxtDashWsl.Text = _wslPresent ? "ONLINE" : "NOT INSTALLED";
         TxtDashDistro.Text = _distro ?? "none";
         TxtDashStack.Text = _stackReady ? "ARMED" : "not deployed";
-        TxtDashArsenal.Text = _arsenalReady ? "1,264 skills installed" : "pending deploy";
+        TxtDashArsenal.Text = _arsenalReady ? "10,000+ skills installed" : "pending deploy";
         TxtDashArsenal.Foreground = _arsenalReady ? green : muted;
         TxtDashWsl.Foreground = _wslPresent ? green : red;
         TxtDashStack.Foreground = _stackReady ? green : muted;
@@ -495,7 +495,7 @@ public partial class MainWindow : Window
         TxtDepDistro.Foreground = _distro != null ? green : muted;
         TxtDepStack.Text = _stackReady ? "ARMED" : "not deployed";
         TxtDepStack.Foreground = _stackReady ? green : muted;
-        TxtDepArsenal.Text = _arsenalReady ? "1,264 INSTALLED" : "pending";
+        TxtDepArsenal.Text = _arsenalReady ? "10,000+ INSTALLED" : "pending";
         TxtDepArsenal.Foreground = _arsenalReady ? green : muted;
     }
 
@@ -538,7 +538,7 @@ public partial class MainWindow : Window
                 _stackReady = o.Contains("ROXX_BRAIN_OK") || o.Contains("ROXX_CONFIG_OK");
                 _arsenalReady = o.Contains("ROXX_ARSENAL_OK");
                 Log(_stackReady ? "ROXX stack detected in WSL." : "ROXX stack not deployed yet.");
-                if (_stackReady && !_arsenalReady) Log("Arsenal not installed — deploy the stack to install 1,264 skills.");
+                if (_stackReady && !_arsenalReady) Log("Arsenal not installed — deploy the stack to install 10,000+ skills.");
             }
             ApplyStatusUi();
             UpdateDeployEngineText();
@@ -738,7 +738,7 @@ public partial class MainWindow : Window
                 Log((sr.stdout ?? "").Contains("SUDO_OK") ? "Passwordless sudo enabled for installer." : "Sudo bootstrap skipped (installer may still work).");
             }
 
-            SetDeployProgress(18, "Uploading embedded payload (repo + 1,264-skill arsenal)…");
+            SetDeployProgress(18, "Uploading embedded payload (repo + 10,000+-skill arsenal)…");
             byte[] payload = LoadResource("roxx-payload.tar.gz");
             var ex = await RunWslBashBinary("mkdir -p ~/roxx-installer && tar -xzf - -C ~/roxx-installer && echo ROXX_PAYLOAD_OK", payload, line => Log("  " + line));
             if (!(ex.stdout ?? "").Contains("ROXX_PAYLOAD_OK"))
@@ -755,8 +755,8 @@ public partial class MainWindow : Window
             var inst = await RunWslBashStreaming($"cd ~/roxx-installer && bash install.sh {keyArg}--non-interactive", line => Log("  " + line));
             Log("Installer exit code: " + inst.code);
 
-            SetDeployProgress(82, "Installing the 1,264-skill arsenal…");
-            var post = "set -e; mkdir -p ~/.roxx-slave ~/.local/bin; rm -rf ~/.roxx-slave/arsenal; cp -r ~/roxx-installer/roxx-arsenal ~/.roxx-slave/arsenal; cp ~/roxx-installer/roxx-arsenal-cli.sh ~/.local/bin/roxx-arsenal; chmod +x ~/.local/bin/roxx-arsenal; echo ROXX_ARSENAL_INSTALLED";
+            SetDeployProgress(82, "Installing the 10,000+-skill arsenal…");
+            var post = "set -e; mkdir -p ~/.roxx-slave ~/.local/bin; rm -rf ~/.roxx-slave/arsenal; cp -r ~/roxx-installer/roxx-arsenal ~/.roxx-slave/arsenal; cp ~/roxx-installer/roxx-arsenal-cli.sh ~/.local/bin/roxx-arsenal; chmod +x ~/.local/bin/roxx-arsenal; cp ~/roxx-installer/roxx-evolve ~/.local/bin/roxx-evolve; chmod +x ~/.local/bin/roxx-evolve; echo ROXX_ARSENAL_INSTALLED";
             var ar = await RunWslBashStreaming(post, line => Log("  " + line));
             Log((ar.stdout ?? "").Contains("ROXX_ARSENAL_INSTALLED") ? "Arsenal installed at ~/.roxx-slave/arsenal." : "Arsenal copy reported an issue.");
 

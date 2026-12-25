@@ -72,7 +72,7 @@
                         <StackPanel>
                             <TextBlock Text="ARMORY" FontFamily="Consolas" FontSize="9.5" Foreground="{StaticResource Dim}"/>
                             <Grid Margin="0,10,0,0">
-                                <StackPanel><TextBlock Text="1,264" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Txt}"/><TextBlock Text="skill files" FontSize="10.5" Foreground="{StaticResource Muted}"/></StackPanel>
+                                <StackPanel><TextBlock Text="10,000+" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Txt}"/><TextBlock Text="skill files" FontSize="10.5" Foreground="{StaticResource Muted}"/></StackPanel>
                                 <StackPanel HorizontalAlignment="Right"><TextBlock Text="25" FontSize="24" FontWeight="Bold" Foreground="{StaticResource RedHot}" HorizontalAlignment="Right"/><TextBlock Text="hunt phases" FontSize="10.5" Foreground="{StaticResource Muted}" HorizontalAlignment="Right"/></StackPanel>
                             </Grid>
                         </StackPanel>
@@ -152,7 +152,7 @@
                                 <StackPanel>
                                     <TextBlock Text="AUTHORIZED SECURITY TESTING ONLY  ·  SELF-EVOLVING AI" FontFamily="Consolas" FontSize="10" Foreground="{StaticResource RedHot}"/>
                                     <TextBlock Text="Self-evolving AI security infrastructure." Style="{StaticResource H1}" Margin="0,10,0,0"/>
-                                    <TextBlock Text="One console. Full arsenal. Nothing between you and the target. Arm a Windows machine in one click — Linux engine, AI models, recon toolchain and 1,264 battle-ready skills." Style="{StaticResource MutedText}" FontSize="14" Margin="0,10,0,0" MaxWidth="760" HorizontalAlignment="Left"/>
+                                    <TextBlock Text="One console. Full arsenal. Nothing between you and the target. Arm a Windows machine in one click — Linux engine, AI models, recon toolchain and 10,000+ battle-ready skills." Style="{StaticResource MutedText}" FontSize="14" Margin="0,10,0,0" MaxWidth="760" HorizontalAlignment="Left"/>
                                     <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
                                         <Button Content="⚡  Deploy the Beast" Style="{StaticResource PrimaryBtn}" Click="GoDeploy_Click"/>
                                         <Button Content="🎯  Launch Hunt" Style="{StaticResource GhostBtn}" Margin="10,0,0,0" Click="GoHunt_Click"/>
@@ -165,7 +165,7 @@
 
                         <UniformGrid Columns="4" Margin="0,14,0,0">
                             <Border Style="{StaticResource StatCard}">
-                                <StackPanel><TextBlock Text="SKILL ARSENAL" Style="{StaticResource StatLabel}"/><TextBlock Text="1,264" Style="{StaticResource StatNum}"/><TextBlock Text="CWE · WSTG · OWASP · payloads · stacks" Style="{StaticResource StatSub}"/></StackPanel>
+                                <StackPanel><TextBlock Text="SKILL ARSENAL" Style="{StaticResource StatLabel}"/><TextBlock Text="10,000+" Style="{StaticResource StatNum}"/><TextBlock Text="CWE · WSTG · OWASP · payloads · stacks" Style="{StaticResource StatSub}"/></StackPanel>
                             </Border>
                             <Border Style="{StaticResource StatCard}">
                                 <StackPanel><TextBlock Text="HUNT ENGINE" Style="{StaticResource StatLabel}"/><TextBlock Text="25" Style="{StaticResource StatNum}"/><TextBlock Text="phase autonomous engine" Style="{StaticResource StatSub}"/></StackPanel>
@@ -293,7 +293,7 @@
                     <StackPanel Margin="0,0,6,0">
                         <TextBlock Text="DEPLOY" Style="{StaticResource StatLabel}"/>
                         <TextBlock Text="Arm the machine. One click." Style="{StaticResource H2}" FontSize="26" Margin="0,6,0,0"/>
-                        <TextBlock Text="The console handles Windows Subsystem for Linux, installs Ubuntu if missing, provisions the AI backend and deploys the full ROXX stack plus the 1,264-skill arsenal. You only approve the UAC prompt." Style="{StaticResource MutedText}" Margin="0,6,0,14" MaxWidth="900" HorizontalAlignment="Left"/>
+                        <TextBlock Text="The console handles Windows Subsystem for Linux, installs Ubuntu if missing, provisions the AI backend and deploys the full ROXX stack plus the 10,000+-skill arsenal. You only approve the UAC prompt." Style="{StaticResource MutedText}" Margin="0,6,0,14" MaxWidth="900" HorizontalAlignment="Left"/>
 
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
@@ -335,7 +335,7 @@
                                 <Grid Margin="0,0,0,16">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <Border Width="22" Height="22" CornerRadius="11" Background="#1A1A24"><TextBlock Text="5" FontSize="10.5" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                                    <StackPanel Grid.Column="1"><TextBlock Text="Skill arsenal" Style="{StaticResource H3}"/><TextBlock Text="1,264 skill files — CWE, WSTG, OWASP, payloads, stacks, workflows" Style="{StaticResource Small}"/></StackPanel>
+                                    <StackPanel Grid.Column="1"><TextBlock Text="Skill arsenal" Style="{StaticResource H3}"/><TextBlock Text="10,000+ skill files — CWE, WSTG, OWASP, payloads, stacks, workflows" Style="{StaticResource Small}"/></StackPanel>
                                     <TextBlock x:Name="TxtDepArsenal" Grid.Column="2" Text="pending" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
                                 </Grid>
 
@@ -361,7 +361,7 @@
                     </Grid.RowDefinitions>
                     <StackPanel Grid.Row="0">
                         <TextBlock Text="ROXX ARSENAL" Style="{StaticResource StatLabel}"/>
-                        <TextBlock Text="1,264 battle-ready skills. Offline. Model-agnostic." Style="{StaticResource H2}" FontSize="26" Margin="0,6,0,0"/>
+                        <TextBlock Text="10,000+ battle-ready skills. Offline. Model-agnostic." Style="{StaticResource H2}" FontSize="26" Margin="0,6,0,0"/>
                         <TextBlock Text="One file per weakness and playbook — CWE (957) · OWASP WSTG (122) · Stacks (63) · Workflows (46) · Payloads (36) · OWASP Top 10 / API / LLM / Mobile (40). Search, read, and feed the skill to any model on any engagement." Style="{StaticResource MutedText}" Margin="0,6,0,12" MaxWidth="1000" HorizontalAlignment="Left"/>
                     </StackPanel>
                     <WrapPanel Grid.Row="1" Margin="0,4,0,4">
@@ -377,7 +377,7 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                         <TextBox x:Name="TxtArsenalSearch" Grid.Column="0" Style="{StaticResource Input}" KeyDown="ArsenalSearch_KeyDown"/>
                         <Button Grid.Column="1" Content="🔍  Search" Style="{StaticResource PrimaryBtn}" Margin="8,0,0,0" Click="ArsenalSearch_Click"/>
-                        <TextBlock x:Name="TxtArsenalCount" Grid.Column="2" Text="1,264 skills" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                        <TextBlock x:Name="TxtArsenalCount" Grid.Column="2" Text="10,000+ skills" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="14,0,0,0"/>
                     </Grid>
                     <Grid Grid.Row="3">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="1*"/><ColumnDefinition Width="1.25*"/></Grid.ColumnDefinitions>

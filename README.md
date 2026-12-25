@@ -6,7 +6,7 @@
 
 [![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#-windows--one-click-exe)
 [![WSL](https://img.shields.io/badge/WSL2-Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](#-wsl--linux-one-command)
-[![Skills](https://img.shields.io/badge/ARSENAL-1%2C264_SKILLS-E50914?style=for-the-badge&logo=hackthebox&logoColor=white)](#-the-1264-skill-arsenal)
+[![Skills](https://img.shields.io/badge/ARSENAL-10%2C764_SKILLS-E50914?style=for-the-badge&logo=hackthebox&logoColor=white)](#-the-1264-skill-arsenal)
 [![Release](https://img.shields.io/github/v/release/mihirshishulkar-SCOPEX/roxx-windows-console?style=for-the-badge&color=E50914)](https://github.com/mihirshishulkar-SCOPEX/roxx-windows-console/releases/latest)
 
 **One click. Create account. Run it. — the dead beast is armed.**
@@ -23,7 +23,7 @@
 
 - **WSL2 bootstrapper built in** — enables WSL, installs Ubuntu, provisions sudo, extracts the embedded stack and runs the installer. You just approve UAC.
 - **AI engine with model selection** — bring **any provider, any key, any model**: OpenRouter, Anthropic, OpenAI, Google Gemini, Groq, DeepSeek, Mistral, xAI, Together, Fireworks, Cerebras, Ollama local, or any OpenAI-compatible endpoint. Keys are injected into WSL as environment variables.
-- **1,264-skill arsenal embedded** — offline, searchable, model-agnostic knowledge base (CWE · OWASP WSTG · OWASP Top 10 / API / LLM / Mobile · tech stacks · payloads · workflows).
+- **10,764-skill arsenal embedded** — offline, searchable, model-agnostic knowledge base (CWE · OWASP WSTG · OWASP Top 10 / API / LLM / Mobile · tech stacks · payloads · workflows).
 - **25-phase hunt engine** — subdomain enum → crawl → JS analysis → injection → auth bypass → IDOR → cloud → ATO chains → race → reporting.
 - **Self-healing + auto-update** — `roxx-healer` repairs the environment; `roxx-update` pulls the latest release.
 - **Live console + hunt launcher + dashboard** — everything in one dark, blood-red operator console.
@@ -51,7 +51,7 @@ Windows Subsystem for Linux (WSL2)  →  wsl --install -d Ubuntu
         ↓
 Passwordless sudo bootstrap for the WSL user
         ↓
-Embedded payload → ~/roxx-installer (installer + 1,264 skills)
+Embedded payload → ~/roxx-installer (installer + 10,764 skills)
         ↓
 bash install.sh --non-interactive    (AI engine + 12+ tool toolchain + hunt engine)
         ↓
@@ -74,14 +74,14 @@ cd roxx-windows-console
 bash install-in-wsl.sh            # or: bash install-in-wsl.sh --key sk-YOUR_OMNIROUTE_KEY
 ```
 
-That extracts the embedded payload (installer + 1,264-skill arsenal), runs the installer, installs the arsenal to `~/.roxx-slave/arsenal`, and puts `roxx-arsenal` on your PATH.
+That extracts the embedded payload (installer + 10,764-skill arsenal), runs the installer, installs the arsenal to `~/.roxx-slave/arsenal`, and puts `roxx-arsenal` on your PATH.
 
 Then:
 
 ```bash
 opencode                          # launch the AI engine (theme + brain preloaded)
 roxx-start                        # tmux stack: gateway + Claude CLI + engine + shell
-roxx-arsenal search ssti          # search 1,264 skills offline
+roxx-arsenal search ssti          # search 10,764 skills offline
 roxx-arsenal show CWE-79          # read a skill
 roxx-heal                         # repair the environment
 ```
@@ -90,10 +90,11 @@ roxx-heal                         # repair the environment
 
 ---
 
-## 📚 The 1,264-skill arsenal
+## 📚 The 10,764-skill arsenal
 
 | Category | Count | What it contains |
 |---|---:|---|
+| **CVE briefs** | 9,500 | Top-scoring CVE hunt briefs from 2020–2026, generated from the ROXX CVE Vault — CVE id, CVSS, CWE, description and hunt checklist. |
 | **CWE** | 957 | One skill per MITRE CWE weakness — description, where it shows up, detection methods, impact, remediation, test checklist. |
 | **WSTG** | 122 | OWASP Web Security Testing Guide test cases, parsed into actionable checklists. |
 | **OWASP** | 40 | Top 10:2021 · API Security Top 10:2023 · Top 10 for LLM Apps · Mobile Top 10. |
@@ -143,6 +144,20 @@ python3 cve-vault/build_cve_vault.py /path/to/CVE-all.json.xz cve-vault/
 
 ---
 
+## ♻️ Self-evolving — `roxx-evolve`
+
+The arsenal grows by itself. `roxx-evolve` (installed to `~/.local/bin/roxx-evolve`) pulls the newest **CISA KEV** entries and **NVD** critical/high CVEs, writes a fresh hunt brief for every new CVE into `skills/cves/`, and updates `manifest.json`:
+
+```bash
+roxx-evolve            # fetch CISA KEV + NVD recent → add new CVE skills
+roxx-evolve --check    # count what's new without writing
+roxx-evolve --stats    # current arsenal totals
+```
+
+The Windows console ships `roxx-evolve` inside its payload and tries the feeds on deploy. Pair it with the AI agent: every new CVE can be enriched with fresh web research (`websearch "<CVE> PoC"`) and new verified techniques appended to the skill file — self-healing via `roxx-heal`, self-expanding via `roxx-evolve`.
+
+---
+
 ## 🧠 AI Engine — any model, any key
 
 | Provider | Env var injected into WSL | Default model |
@@ -178,7 +193,7 @@ roxx-windows-console/
 ├── RoxxSlave.csproj               ← .NET 8 WPF single-file project
 ├── Assets/
 │   ├── icon.ico, icon.png
-│   ├── manifest.json              ← 1,264-skill index
+│   ├── manifest.json              ← 10,764-skill index
 │   └── roxx-payload.tar.gz        ← embedded installer + arsenal payload
 ├── arsenal-gen/                   ← generator: CWE + WSTG + OWASP + payloads + stacks + workflows
 ├── install-in-wsl.sh              ← clonable WSL/Linux installer
@@ -204,7 +219,7 @@ Regenerate the arsenal (needs the MITRE CWE CSV + OWASP WSTG markdown in `/tmp/o
 python3 arsenal-gen/build_arsenal.py
 ```
 
-The build embeds `Assets/manifest.json` + `Assets/roxx-payload.tar.gz` into the exe, so the shipped `.exe` carries the full installer + 1,264 skills inside it.
+The build embeds `Assets/manifest.json` + `Assets/roxx-payload.tar.gz` into the exe, so the shipped `.exe` carries the full installer + 10,764 skills inside it.
 
 ---
 
