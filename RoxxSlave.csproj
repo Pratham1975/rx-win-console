@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <AssemblyName>ROXX-Slave-Console</AssemblyName>
+    <RootNamespace>RoxxSlave</RootNamespace>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Company>Scope X / Mihir Shishulkar</Company>
+    <Product>ROXX'S SLAVE Operator Console</Product>
+    <Description>Autonomous AI security research console — WSL bootstrapper, AI engine and 1,264-skill arsenal.</Description>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <NoWarn>CS8632</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\icon.ico" />
+    <EmbeddedResource Include="Assets\roxx-payload.tar.gz" LogicalName="roxx-payload.tar.gz" />
+    <EmbeddedResource Include="Assets\manifest.json" LogicalName="manifest.json" />
+  </ItemGroup>
+</Project>
