@@ -6,7 +6,7 @@
 
 [![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#-windows--one-click-exe)
 [![WSL](https://img.shields.io/badge/WSL2-Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](#-wsl--linux-one-command)
-[![Skills](https://img.shields.io/badge/ARSENAL-10%2C764_SKILLS-E50914?style=for-the-badge&logo=hackthebox&logoColor=white)](#-the-1264-skill-arsenal)
+[![Skills](https://img.shields.io/badge/ARSENAL-10%2C766_SKILLS-E50914?style=for-the-badge&logo=hackthebox&logoColor=white)](#-the-1264-skill-arsenal)
 [![Release](https://img.shields.io/github/v/release/mihirshishulkar-SCOPEX/roxx-windows-console?style=for-the-badge&color=E50914)](https://github.com/mihirshishulkar-SCOPEX/roxx-windows-console/releases/latest)
 
 **One click. Create account. Run it. — the dead beast is armed.**
@@ -23,7 +23,7 @@
 
 - **WSL2 bootstrapper built in** — enables WSL, installs Ubuntu, provisions sudo, extracts the embedded stack and runs the installer. You just approve UAC.
 - **AI engine with model selection** — bring **any provider, any key, any model**: OpenRouter, Anthropic, OpenAI, Google Gemini, Groq, DeepSeek, Mistral, xAI, Together, Fireworks, Cerebras, Ollama local, or any OpenAI-compatible endpoint. Keys are injected into WSL as environment variables.
-- **10,764-skill arsenal embedded** — offline, searchable, model-agnostic knowledge base (CWE · OWASP WSTG · OWASP Top 10 / API / LLM / Mobile · tech stacks · payloads · workflows).
+- **10,766-skill arsenal embedded** — offline, searchable, model-agnostic knowledge base (CWE · OWASP WSTG · OWASP Top 10 / API / LLM / Mobile · tech stacks · payloads · workflows).
 - **25-phase hunt engine** — subdomain enum → crawl → JS analysis → injection → auth bypass → IDOR → cloud → ATO chains → race → reporting.
 - **Self-healing + auto-update** — `roxx-healer` repairs the environment; `roxx-update` pulls the latest release.
 - **Live console + hunt launcher + dashboard** — everything in one dark, blood-red operator console.
@@ -51,7 +51,7 @@ Windows Subsystem for Linux (WSL2)  →  wsl --install -d Ubuntu
         ↓
 Passwordless sudo bootstrap for the WSL user
         ↓
-Embedded payload → ~/roxx-installer (installer + 10,764 skills)
+Embedded payload → ~/roxx-installer (installer + 10,766 skills)
         ↓
 bash install.sh --non-interactive    (AI engine + 12+ tool toolchain + hunt engine)
         ↓
@@ -74,14 +74,14 @@ cd roxx-windows-console
 bash install-in-wsl.sh            # or: bash install-in-wsl.sh --key sk-YOUR_OMNIROUTE_KEY
 ```
 
-That extracts the embedded payload (installer + 10,764-skill arsenal), runs the installer, installs the arsenal to `~/.roxx-slave/arsenal`, and puts `roxx-arsenal` on your PATH.
+That extracts the embedded payload (installer + 10,766-skill arsenal), runs the installer, installs the arsenal to `~/.roxx-slave/arsenal`, and puts `roxx-arsenal` on your PATH.
 
 Then:
 
 ```bash
 opencode                          # launch the AI engine (theme + brain preloaded)
 roxx-start                        # tmux stack: gateway + Claude CLI + engine + shell
-roxx-arsenal search ssti          # search 10,764 skills offline
+roxx-arsenal search ssti          # search 10,766 skills offline
 roxx-arsenal show CWE-79          # read a skill
 roxx-heal                         # repair the environment
 ```
@@ -90,7 +90,7 @@ roxx-heal                         # repair the environment
 
 ---
 
-## 📚 The 10,764-skill arsenal
+## 📚 The 10,766-skill arsenal — real `SKILL.md` skills
 
 | Category | Count | What it contains |
 |---|---:|---|
@@ -101,25 +101,38 @@ roxx-heal                         # repair the environment
 | **Stacks** | 63 | WordPress, Drupal, Laravel, Django, FastAPI, Rails, Spring Boot, Next.js, GraphQL, Kubernetes, AWS/GCP/Azure, Jenkins, Jira, SharePoint, Keycloak, Firebase, vCenter, F5, Citrix and more. |
 | **Workflows** | 46 | End-to-end hunts: recon, auth, access control, injection, cache, cloud, AI/LLM agents, mobile, reporting, chaining. |
 | **Payloads** | 36 | Curated payload playbooks: XSS, SQLi, NoSQLi, SSTI, SSRF, XXE, deserialization, JWT, OAuth, GraphQL, smuggling, race conditions, WAF bypass and more. |
+| **Agent / protocol** | 2 | `titanium-hunt-protocol` (any-model elite loop) + `roxx-arsenal-navigator` (how any model loads the right skill). |
 
-Every skill is plain Markdown with YAML frontmatter + a `manifest.json` index. Search from the app (**Arsenal** tab) or the CLI:
+Every skill is a **real Agent Skill**: a folder named after the skill it is used for, containing `SKILL.md` with YAML frontmatter (`name`, `description`), a hunt checklist and the any-model **Titanium Protocol** block. Search from the app (**Arsenal** tab) or the CLI:
 
 ```bash
 roxx-arsenal stats
 roxx-arsenal search jwt oauth
-roxx-arsenal list payloads
-roxx-arsenal show FLOW-cloud-aws
+roxx-arsenal show titanium-hunt-protocol
+roxx-arsenal show stack-wordpress
+roxx-arsenal show cwe-79
+roxx-arsenal activate titanium-hunt-protocol   # symlink into ~/.config/opencode/skills/
 ```
 
 Folder layout inside WSL:
 
 ```
 ~/.roxx-slave/arsenal/
-├── manifest.json
+├── manifest.json                 # every skill: name, id, category, tags, summary, file
+├── PROTOCOL.md                   # full Titanium Hunt Protocol
 ├── README.md
-├── INDEX.md
-└── skills/{cwe,wstg,owasp,payloads,stacks,workflows}/
+└── skills/<skill-name>/SKILL.md  # 10,766 real skills (skills/<name>/SKILL.md format)
 ```
+
+---
+
+## ⚡ Titanium Protocol — any model hunts like the strongest
+
+Every `SKILL.md` carries the any-model execution block, and the full protocol ships as a real skill (`skills/titanium-hunt-protocol/SKILL.md`), copied to `~/.roxx-slave/brain/TITANIUM_PROTOCOL.md` and auto-loaded into every OpenCode session. It forces the loop:
+
+**OBSERVE → HYPOTHESIZE → PROBE → VERIFY → CHAIN → ADAPT → REPORT**
+
+with verification gates, self-critique before every claim, a 3-variant retry budget, retrieval over recall (`roxx-arsenal` / `roxx-cve`) and zero-hallucination rules. DeepSeek, Qwen, Llama, Gemini, GPT, Claude or a local Ollama model all operate like an elite frontier hunter — any model, any provider key.
 
 ---
 
@@ -146,7 +159,7 @@ python3 cve-vault/build_cve_vault.py /path/to/CVE-all.json.xz cve-vault/
 
 ## ♻️ Self-evolving — `roxx-evolve`
 
-The arsenal grows by itself. `roxx-evolve` (installed to `~/.local/bin/roxx-evolve`) pulls the newest **CISA KEV** entries and **NVD** critical/high CVEs, writes a fresh hunt brief for every new CVE into `skills/cves/`, and updates `manifest.json`:
+The arsenal grows by itself. `roxx-evolve` (installed to `~/.local/bin/roxx-evolve`) pulls the newest **CISA KEV** entries and **NVD** critical/high CVEs, writes a fresh hunt brief for every new CVE into `skills/<cve-id>/SKILL.md` (real Agent Skill folders), and updates `manifest.json`:
 
 ```bash
 roxx-evolve            # fetch CISA KEV + NVD recent → add new CVE skills
@@ -193,7 +206,7 @@ roxx-windows-console/
 ├── RoxxSlave.csproj               ← .NET 8 WPF single-file project
 ├── Assets/
 │   ├── icon.ico, icon.png
-│   ├── manifest.json              ← 10,764-skill index
+│   ├── manifest.json              ← 10,766-skill index
 │   └── roxx-payload.tar.gz        ← embedded installer + arsenal payload
 ├── arsenal-gen/                   ← generator: CWE + WSTG + OWASP + payloads + stacks + workflows
 ├── install-in-wsl.sh              ← clonable WSL/Linux installer
@@ -219,7 +232,7 @@ Regenerate the arsenal (needs the MITRE CWE CSV + OWASP WSTG markdown in `/tmp/o
 python3 arsenal-gen/build_arsenal.py
 ```
 
-The build embeds `Assets/manifest.json` + `Assets/roxx-payload.tar.gz` into the exe, so the shipped `.exe` carries the full installer + 10,764 skills inside it.
+The build embeds `Assets/manifest.json` + `Assets/roxx-payload.tar.gz` into the exe, so the shipped `.exe` carries the full installer + 10,766 skills inside it.
 
 ---
 

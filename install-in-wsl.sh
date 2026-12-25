@@ -13,16 +13,16 @@ while [[ $# -gt 0 ]]; do
 done
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-echo "[*] Extracting embedded payload (repo + 1,264-skill arsenal)…"
+echo "[*] Extracting embedded payload (repo + 10,766 real SKILL.md skills + Titanium Protocol)…"
 tar -xzf "$HERE/Assets/roxx-payload.tar.gz" -C "$TMP"
 cd "$TMP"
 echo "[*] Running ROXX installer…"
 if [[ -n "$KEY" ]]; then bash install.sh --key "$KEY" --non-interactive; else bash install.sh --non-interactive; fi
-echo "[*] Installing the ROXX arsenal…"
-mkdir -p "$HOME/.roxx-slave" "$HOME/.local/bin"
-rm -rf "$HOME/.roxx-slave/arsenal"
-cp -r roxx-arsenal "$HOME/.roxx-slave/arsenal"
-install -m 755 roxx-arsenal-cli.sh "$HOME/.local/bin/roxx-arsenal"
+echo "[*] Verifying ROXX arsenal + any-model Titanium Protocol…"
+test -d "$HOME/.roxx-slave/arsenal/skills/titanium-hunt-protocol" || { mkdir -p "$HOME/.roxx-slave/arsenal"; cp -a arsenal/. "$HOME/.roxx-slave/arsenal/"; }
+for c in roxx-arsenal roxx-evolve roxx-cve; do install -m 755 "scripts/$c" "$HOME/.local/bin/$c"; done
+for s in titanium-hunt-protocol roxx-arsenal-navigator; do mkdir -p "$HOME/.config/opencode/skills/$s"; cp -f "$HOME/.roxx-slave/arsenal/skills/$s/SKILL.md" "$HOME/.config/opencode/skills/$s/SKILL.md"; done
+echo "  skills: $(find "$HOME/.roxx-slave/arsenal/skills" -name SKILL.md 2>/dev/null | wc -l) SKILL.md files"
 if [[ "${ROXX_SKIP_CVE_VAULT:-0}" != "1" && -f "$HERE/cve-vault/install-cve-vault.sh" ]]; then
   echo "[*] Installing every-CVE vault (roxx-cve)…"
   bash "$HERE/cve-vault/install-cve-vault.sh" || echo "[!] CVE vault download skipped — run cve-vault/install-cve-vault.sh later"
