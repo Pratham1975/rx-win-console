@@ -23,4 +23,8 @@ mkdir -p "$HOME/.roxx-slave" "$HOME/.local/bin"
 rm -rf "$HOME/.roxx-slave/arsenal"
 cp -r roxx-arsenal "$HOME/.roxx-slave/arsenal"
 install -m 755 roxx-arsenal-cli.sh "$HOME/.local/bin/roxx-arsenal"
-echo "[✓] Done. Launch: opencode   |   roxx-start   |   roxx-arsenal search ssti"
+if [[ "${ROXX_SKIP_CVE_VAULT:-0}" != "1" && -f "$HERE/cve-vault/install-cve-vault.sh" ]]; then
+  echo "[*] Installing every-CVE vault (roxx-cve)…"
+  bash "$HERE/cve-vault/install-cve-vault.sh" || echo "[!] CVE vault download skipped — run cve-vault/install-cve-vault.sh later"
+fi
+echo "[✓] Done. Launch: opencode   |   roxx-start   |   roxx-arsenal search ssti   |   roxx-cve search log4j"

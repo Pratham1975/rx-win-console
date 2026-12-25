@@ -122,6 +122,27 @@ Folder layout inside WSL:
 
 ---
 
+## 🛡 The ROXX CVE Vault — every CVE, offline
+
+Every published CVE from the NVD feeds, packed into a compact per-year compressed vault with a full search CLI:
+
+```bash
+bash cve-vault/install-cve-vault.sh     # downloads the vault release asset into ~/.roxx-slave/cve-vault
+roxx-cve stats                          # totals, date range, severity + year breakdown
+roxx-cve search log4j --sev CRITICAL    # full-text search across every CVE
+roxx-cve search deserialization --cwe CWE-502 --year 2025
+roxx-cve get CVE-2021-44228             # full record: score, CWE, date, description
+roxx-cve recent --limit 20              # newest CVEs in the vault
+```
+
+Each record carries: `id`, `sev`, `score` (CVSS), `cwe[]`, `date`, `desc`. Data source: NVD CVE JSON feeds (via `fkie-cad/nvd-json-data-feeds`), rebuilt on release. The builder is included, so you can refresh the vault any time:
+
+```bash
+python3 cve-vault/build_cve_vault.py /path/to/CVE-all.json.xz cve-vault/
+```
+
+---
+
 ## 🧠 AI Engine — any model, any key
 
 | Provider | Env var injected into WSL | Default model |
