@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="ROXX'S SLAVE — Operator Console" Height="940" Width="1500"
         MinHeight="780" MinWidth="1200" WindowStartupLocation="CenterScreen"
-        WindowStyle="None" ResizeMode="CanResize" Background="{StaticResource Bg}"
+        WindowStyle="None" ResizeMode="CanResize" Background="{StaticResource WindowGrad}"
         Icon="Assets/icon.ico" FontFamily="Segoe UI" UseLayoutRounding="True" SnapsToDevicePixels="True">
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
@@ -16,7 +16,7 @@
         </Grid.ColumnDefinitions>
 
         <!-- ================= SIDEBAR ================= -->
-        <Border Grid.Column="0" Background="#09090D" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+        <Border Grid.Column="0" Background="{StaticResource SidebarGrad}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -26,7 +26,7 @@
 
                 <StackPanel Grid.Row="0" Margin="22,22,16,8">
                     <StackPanel Orientation="Horizontal">
-                        <Border Width="40" Height="40" CornerRadius="11" Background="{StaticResource RedGrad}">
+                        <Border Width="40" Height="40" CornerRadius="11" Background="{StaticResource RedGrad}" BorderBrush="#55FFFFFF" BorderThickness="1">
                             <TextBlock Text="☠" FontSize="21" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
@@ -34,7 +34,7 @@
                             <TextBlock Text="OPERATOR CONSOLE · v1.0" FontSize="9" Foreground="{StaticResource Dim}" FontFamily="Consolas" Margin="0,2,0,0"/>
                         </StackPanel>
                     </StackPanel>
-                    <Border Margin="0,16,0,0" Background="#120608" BorderBrush="#3A1014" BorderThickness="1" CornerRadius="8" Padding="10,6">
+                    <Border Margin="0,16,0,0" Background="#15123A" BorderBrush="#3D2A78" BorderThickness="1" CornerRadius="8" Padding="10,6">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse x:Name="SideDot" Width="7" Height="7" Fill="{StaticResource Amber}" VerticalAlignment="Center"/>
                             <TextBlock x:Name="TxtSideStatus" Text="AWAITING OPERATOR" FontFamily="Consolas" FontSize="9.5" Foreground="{StaticResource Muted}" Margin="7,0,0,0"/>
@@ -68,7 +68,7 @@
                         <StackPanel Orientation="Horizontal"><TextBlock Text="🖥  "/><TextBlock Text="Logs"/></StackPanel>
                     </RadioButton>
 
-                    <Border Margin="4,22,4,0" Background="#0D0D14" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="12" Padding="14">
+                    <Border Margin="4,22,4,0" Background="#111932" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="12" Padding="14">
                         <StackPanel>
                             <TextBlock Text="ARMORY" FontFamily="Consolas" FontSize="9.5" Foreground="{StaticResource Dim}"/>
                             <Grid Margin="0,10,0,0">
@@ -79,9 +79,9 @@
                     </Border>
                 </StackPanel>
 
-                <Border Grid.Row="2" Margin="14,10,14,16" Padding="12" CornerRadius="12" Background="#0E0E15" BorderBrush="{StaticResource Line}" BorderThickness="1" Cursor="Hand" MouseLeftButtonUp="SideProfile_Click">
+                <Border Grid.Row="2" Margin="14,10,14,16" Padding="12" CornerRadius="12" Background="#101A36" BorderBrush="{StaticResource Line}" BorderThickness="1" Cursor="Hand" MouseLeftButtonUp="SideProfile_Click">
                     <StackPanel Orientation="Horizontal">
-                        <Border Width="34" Height="34" CornerRadius="17" Background="#2A0A0E" BorderBrush="{StaticResource RedHot}" BorderThickness="1">
+                        <Border Width="34" Height="34" CornerRadius="17" Background="#241A4E" BorderBrush="{StaticResource RedHot}" BorderThickness="1">
                             <TextBlock x:Name="SideAvatar" Text="?" FontSize="12" FontWeight="Bold" Foreground="{StaticResource Txt}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
@@ -102,11 +102,11 @@
             </Grid.RowDefinitions>
 
             <!-- TOP BAR -->
-            <Border Grid.Row="0" Background="#0A0A0E" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" MouseLeftButtonDown="Topbar_MouseDown">
+            <Border Grid.Row="0" Background="#0A1026" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" MouseLeftButtonDown="Topbar_MouseDown">
                 <Grid Margin="24,0,8,0">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock x:Name="TxtPageTitle" Text="Dashboard" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Txt}"/>
-                        <Border Margin="12,1,0,0" Padding="9,3" CornerRadius="6" Background="#101018" BorderBrush="{StaticResource Line}" BorderThickness="1" VerticalAlignment="Center">
+                        <Border Margin="12,1,0,0" Padding="9,3" CornerRadius="6" Background="#141D3C" BorderBrush="{StaticResource Line}" BorderThickness="1" VerticalAlignment="Center">
                             <TextBlock x:Name="TxtPageSub" Text="SELF-EVOLVING SECURITY INFRASTRUCTURE" FontSize="9.5" FontFamily="Consolas" Foreground="{StaticResource Muted}"/>
                         </Border>
                     </StackPanel>
@@ -132,7 +132,7 @@
                         <Border Width="1" Height="22" Background="{StaticResource Line}" Margin="8,0,6,0"/>
                         <Button Content="—" Click="Min_Click" Style="{StaticResource WinBtn}" WindowChrome.IsHitTestVisibleInChrome="True"/>
                         <Button x:Name="BtnMax" Content="▢" Click="Max_Click" Style="{StaticResource WinBtn}" WindowChrome.IsHitTestVisibleInChrome="True"/>
-                        <Button Content="✕" Click="Close_Click" Style="{StaticResource WinBtnClose}" Foreground="#FF7A7A" WindowChrome.IsHitTestVisibleInChrome="True"/>
+                        <Button Content="✕" Click="Close_Click" Style="{StaticResource WinBtnClose}" Foreground="#FF8FA3" WindowChrome.IsHitTestVisibleInChrome="True"/>
                     </StackPanel>
                 </Grid>
             </Border>
@@ -159,21 +159,21 @@
                                         <Button Content="🧠  AI Engine" Style="{StaticResource GhostBtn}" Margin="10,0,0,0" Click="GoEngine_Click"/>
                                     </StackPanel>
                                 </StackPanel>
-                                <TextBlock Grid.Column="1" Text="☠" FontSize="132" Foreground="#30FF2A2A" VerticalAlignment="Center" Margin="24,0,0,0"/>
+                                <TextBlock Grid.Column="1" Text="☠" FontSize="132" Foreground="#42A78BFA" VerticalAlignment="Center" Margin="24,0,0,0"/>
                             </Grid>
                         </Border>
 
                         <UniformGrid Columns="4" Margin="0,14,0,0">
-                            <Border Style="{StaticResource StatCard}">
-                                <StackPanel><TextBlock Text="SKILL ARSENAL" Style="{StaticResource StatLabel}"/><TextBlock Text="10,000+" Style="{StaticResource StatNum}"/><TextBlock Text="CWE · WSTG · OWASP · payloads · stacks" Style="{StaticResource StatSub}"/></StackPanel>
+                            <Border Style="{StaticResource StatCard}" BorderBrush="#2A5B86">
+                                <StackPanel><TextBlock Text="SKILL ARSENAL" Style="{StaticResource StatLabel}"/><TextBlock Text="10,000+" Style="{StaticResource StatNum}" Foreground="{StaticResource Cyan}"/><TextBlock Text="CWE · WSTG · OWASP · payloads · stacks" Style="{StaticResource StatSub}"/></StackPanel>
                             </Border>
-                            <Border Style="{StaticResource StatCard}">
-                                <StackPanel><TextBlock Text="HUNT ENGINE" Style="{StaticResource StatLabel}"/><TextBlock Text="25" Style="{StaticResource StatNum}"/><TextBlock Text="phase autonomous engine" Style="{StaticResource StatSub}"/></StackPanel>
+                            <Border Style="{StaticResource StatCard}" BorderBrush="#4B3A8F">
+                                <StackPanel><TextBlock Text="HUNT ENGINE" Style="{StaticResource StatLabel}"/><TextBlock Text="25" Style="{StaticResource StatNum}" Foreground="{StaticResource Violet}"/><TextBlock Text="phase autonomous engine" Style="{StaticResource StatSub}"/></StackPanel>
                             </Border>
-                            <Border Style="{StaticResource StatCard}">
-                                <StackPanel><TextBlock Text="TOOLCHAIN" Style="{StaticResource StatLabel}"/><TextBlock Text="12+" Style="{StaticResource StatNum}"/><TextBlock Text="recon &amp; exploit tools auto-installed" Style="{StaticResource StatSub}"/></StackPanel>
+                            <Border Style="{StaticResource StatCard}" BorderBrush="#6E5320">
+                                <StackPanel><TextBlock Text="TOOLCHAIN" Style="{StaticResource StatLabel}"/><TextBlock Text="12+" Style="{StaticResource StatNum}" Foreground="{StaticResource Amber}"/><TextBlock Text="recon &amp; exploit tools auto-installed" Style="{StaticResource StatSub}"/></StackPanel>
                             </Border>
-                            <Border Style="{StaticResource StatCard}" Margin="0">
+                            <Border Style="{StaticResource StatCard}" Margin="0" BorderBrush="#1F5A4C">
                                 <StackPanel><TextBlock Text="ENGINE MODE" Style="{StaticResource StatLabel}"/><TextBlock x:Name="TxtStatEngine" Text="—" Style="{StaticResource StatNum}" FontSize="20" Margin="0,12,0,6"/><TextBlock x:Name="TxtStatEngineSub" Text="no provider selected" Style="{StaticResource StatSub}"/></StackPanel>
                             </Border>
                         </UniformGrid>
@@ -212,7 +212,7 @@
                                 <StackPanel>
                                     <TextBlock Text="OPERATOR QUICKSTART" Style="{StaticResource StatLabel}" Margin="0,0,0,12"/>
                                     <TextBlock Text="1  Create your operator account" Foreground="{StaticResource Txt}" FontSize="13" Margin="0,0,0,7"/>
-                                    <TextBlock Text="2  Pick your AI provider, model &amp; key" Foreground="{StaticResource Txt}" FontSize="13" Margin="0,0,0,7"/>
+                                    <TextBlock Text="2  Use ROXX Free models — or bring your own key" Foreground="{StaticResource Txt}" FontSize="13" Margin="0,0,0,7"/>
                                     <TextBlock Text="3  Auto-install WSL + deploy the stack" Foreground="{StaticResource Txt}" FontSize="13" Margin="0,0,0,7"/>
                                     <TextBlock Text="4  Launch a hunt — recon to report" Foreground="{StaticResource Txt}" FontSize="13" Margin="0,0,0,14"/>
                                     <TextBlock Text="Everything runs locally inside WSL. Your keys stay on this machine." Style="{StaticResource Small}"/>
@@ -226,8 +226,8 @@
                 <ScrollViewer x:Name="PageEngine" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="0,0,6,0">
                         <TextBlock Text="AI ENGINE" Style="{StaticResource StatLabel}"/>
-                        <TextBlock Text="Pick your brain. Any provider. Any model." Style="{StaticResource H2}" FontSize="26" Margin="0,6,0,0"/>
-                        <TextBlock Text="Choose a provider, enter its API key and model. Keys are stored locally (%AppData%\RoxxSlave) and injected into your WSL engine at deploy time. Bring your own keys — OpenRouter, Anthropic, OpenAI, Gemini, Groq, DeepSeek, xAI, Mistral, local models and any OpenAI-compatible endpoint." Style="{StaticResource MutedText}" Margin="0,6,0,14" MaxWidth="900" HorizontalAlignment="Left"/>
+                        <TextBlock Text="Any model. Free by default. Zero keys needed." Style="{StaticResource H2}" FontSize="26" Margin="0,6,0,0"/>
+                        <TextBlock Text="Ships armed with ROXX Free hosted models — the engine handles authentication, so no API key is needed. Want a specific brain? Pick any optional provider below (OpenRouter, Anthropic, OpenAI, Gemini, Groq, DeepSeek, xAI, Ollama, custom) and bring your own key." Style="{StaticResource MutedText}" Margin="0,6,0,14"/>
 
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -240,12 +240,12 @@
                                     <WrapPanel x:Name="ProviderPanel" Margin="0,10,0,6"/>
 
                                     <TextBlock Text="MODEL" Style="{StaticResource StatLabel}" Margin="0,10,0,6"/>
-                                    <TextBox x:Name="TxtModel" Style="{StaticResource Input}" Text="anthropic/claude-sonnet-4.5"/>
-                                    <TextBlock x:Name="TxtModelHint" Text="Model ID as the provider expects it (e.g. anthropic/claude-sonnet-4.5, gpt-5, gemini-2.5-pro, deepseek-chat)" Style="{StaticResource Small}" Margin="2,5,0,0"/>
+                                    <TextBox x:Name="TxtModel" Style="{StaticResource Input}" Text="opencode/deepseek-v4.1-flash-free"/>
+                                    <TextBlock x:Name="TxtModelHint" Text="Free models: opencode/deepseek-v4.1-flash-free · opencode/big-pickle · opencode/hy4-flash-free · opencode/nemotron-3.5-lightning-free — or any provider/model id" Style="{StaticResource Small}" Margin="2,5,0,0"/>
 
-                                    <TextBlock Text="API KEY" Style="{StaticResource StatLabel}" Margin="0,14,0,6"/>
+                                    <TextBlock Text="API KEY (optional — not needed for ROXX Free)" Style="{StaticResource StatLabel}" Margin="0,14,0,6"/>
                                     <PasswordBox x:Name="PwdApiKey" Style="{StaticResource InputPwd}"/>
-                                    <TextBlock x:Name="TxtKeyHint" Text="Stored locally in %AppData%\RoxxSlave on this machine only. Leave blank to keep an existing key." Style="{StaticResource Small}" Margin="2,5,0,0"/>
+                                    <TextBlock x:Name="TxtKeyHint" Text="ROXX Free needs no key — authentication is handled by the engine. Optional providers: keys are stored locally in %AppData%\RoxxSlave only. Leave blank to keep an existing key." Style="{StaticResource Small}" Margin="2,5,0,0"/>
 
                                     <TextBlock Text="BASE URL (optional — for custom / local endpoints)" Style="{StaticResource StatLabel}" Margin="0,14,0,6"/>
                                     <TextBox x:Name="TxtBaseUrl" Style="{StaticResource Input}"/>
@@ -259,7 +259,7 @@
                             </Border>
 
                             <StackPanel Grid.Column="1">
-                                <Border Style="{StaticResource Card}" Margin="0,0,0,12" Background="#120A0D">
+                                <Border Style="{StaticResource Card}" Margin="0,0,0,12" Background="#161238">
                                     <StackPanel>
                                         <TextBlock Text="ACTIVE ENGINE" Style="{StaticResource StatLabel}"/>
                                         <TextBlock x:Name="TxtActiveProvider" Text="No provider selected" Style="{StaticResource H2}" Margin="0,8,0,0"/>
@@ -274,8 +274,8 @@
                                             <ListBox.ItemTemplate>
                                                 <DataTemplate>
                                                     <StackPanel>
-                                                        <TextBlock Text="{Binding Display}" Foreground="#F4F4F7" FontSize="12.5" FontWeight="SemiBold"/>
-                                                        <TextBlock Text="{Binding Sub}" Foreground="#8A8A9A" FontFamily="Consolas" FontSize="10.5" Margin="0,2,0,0"/>
+                                                        <TextBlock Text="{Binding Display}" Foreground="#F5F7FF" FontSize="12.5" FontWeight="SemiBold"/>
+                                                        <TextBlock Text="{Binding Sub}" Foreground="#94A3C8" FontFamily="Consolas" FontSize="10.5" Margin="0,2,0,0"/>
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </ListBox.ItemTemplate>
@@ -310,31 +310,31 @@
 
                                 <Grid Margin="0,0,0,10">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <Border Width="22" Height="22" CornerRadius="11" Background="#1A1A24"><TextBlock Text="1" FontSize="10.5" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                    <Border Width="22" Height="22" CornerRadius="11" Background="#1B274E"><TextBlock Text="1" FontSize="10.5" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                                     <StackPanel Grid.Column="1"><TextBlock Text="Windows Subsystem for Linux" Style="{StaticResource H3}"/><TextBlock Text="Enables WSL2 + Virtual Machine Platform (requires admin / UAC)" Style="{StaticResource Small}"/></StackPanel>
                                     <TextBlock x:Name="TxtDepWsl" Grid.Column="2" Text="checking…" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
                                 </Grid>
                                 <Grid Margin="0,0,0,10">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <Border Width="22" Height="22" CornerRadius="11" Background="#1A1A24"><TextBlock Text="2" FontSize="10.5" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                    <Border Width="22" Height="22" CornerRadius="11" Background="#1B274E"><TextBlock Text="2" FontSize="10.5" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                                     <StackPanel Grid.Column="1"><TextBlock Text="Linux distribution" Style="{StaticResource H3}"/><TextBlock Text="Ubuntu inside WSL — the engine, toolchain and lessons live here" Style="{StaticResource Small}"/></StackPanel>
                                     <TextBlock x:Name="TxtDepDistro" Grid.Column="2" Text="checking…" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
                                 </Grid>
                                 <Grid Margin="0,0,0,10">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <Border Width="22" Height="22" CornerRadius="11" Background="#1A1A24"><TextBlock Text="3" FontSize="10.5" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                                    <StackPanel Grid.Column="1"><TextBlock Text="AI engine configuration" Style="{StaticResource H3}"/><TextBlock Text="Provider keys and model selection exported into WSL" Style="{StaticResource Small}"/></StackPanel>
+                                    <Border Width="22" Height="22" CornerRadius="11" Background="#1B274E"><TextBlock Text="3" FontSize="10.5" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                    <StackPanel Grid.Column="1"><TextBlock Text="AI engine — free by default" Style="{StaticResource H3}"/><TextBlock Text="Provider keys and model selection exported into WSL" Style="{StaticResource Small}"/></StackPanel>
                                     <TextBlock x:Name="TxtDepEngine" Grid.Column="2" Text="no provider" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
                                 </Grid>
                                 <Grid Margin="0,0,0,10">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <Border Width="22" Height="22" CornerRadius="11" Background="#1A1A24"><TextBlock Text="4" FontSize="10.5" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                    <Border Width="22" Height="22" CornerRadius="11" Background="#1B274E"><TextBlock Text="4" FontSize="10.5" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                                     <StackPanel Grid.Column="1"><TextBlock Text="ROXX stack" Style="{StaticResource H3}"/><TextBlock Text="AI terminal engine, hunt engine, brain files, theme, dashboard, auto-heal" Style="{StaticResource Small}"/></StackPanel>
                                     <TextBlock x:Name="TxtDepStack" Grid.Column="2" Text="not deployed" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
                                 </Grid>
                                 <Grid Margin="0,0,0,16">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <Border Width="22" Height="22" CornerRadius="11" Background="#1A1A24"><TextBlock Text="5" FontSize="10.5" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                    <Border Width="22" Height="22" CornerRadius="11" Background="#1B274E"><TextBlock Text="5" FontSize="10.5" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                                     <StackPanel Grid.Column="1"><TextBlock Text="Skill arsenal" Style="{StaticResource H3}"/><TextBlock Text="10,766 real SKILL.md skills — CWE, WSTG, OWASP, payloads, stacks, workflows, CVEs + Titanium any-model protocol" Style="{StaticResource Small}"/></StackPanel>
                                     <TextBlock x:Name="TxtDepArsenal" Grid.Column="2" Text="pending" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
                                 </Grid>
@@ -386,8 +386,8 @@
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
                                         <StackPanel>
-                                            <TextBlock Text="{Binding Title}" Foreground="#F4F4F7" FontSize="12.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                                            <TextBlock Foreground="#8A8A9A" FontFamily="Consolas" FontSize="10.5" Margin="0,2,0,0"><Run Text="{Binding Id}"/><Run Text="  ·  "/><Run Text="{Binding Category}"/></TextBlock>
+                                            <TextBlock Text="{Binding Title}" Foreground="#F5F7FF" FontSize="12.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Foreground="#94A3C8" FontFamily="Consolas" FontSize="10.5" Margin="0,2,0,0"><Run Text="{Binding Id}"/><Run Text="  ·  "/><Run Text="{Binding Category}"/></TextBlock>
                                         </StackPanel>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
@@ -400,7 +400,7 @@
                                     <TextBlock x:Name="TxtPreviewTitle" Text="Select a skill" Style="{StaticResource H3}" FontSize="15"/>
                                     <TextBlock x:Name="TxtPreviewMeta" Text="" Style="{StaticResource Small}" Margin="0,3,0,8" FontFamily="Consolas"/>
                                 </StackPanel>
-                                <TextBox x:Name="TxtPreview" Grid.Row="1" Style="{StaticResource InputArea}" IsReadOnly="True" Background="#0A0A0F" BorderThickness="0" Padding="0" FontSize="11.5" Foreground="#C9C9D8" VerticalScrollBarVisibility="Auto"/>
+                                <TextBox x:Name="TxtPreview" Grid.Row="1" Style="{StaticResource InputArea}" IsReadOnly="True" Background="#0B1228" BorderThickness="0" Padding="0" FontSize="11.5" Foreground="#CBD5F0" VerticalScrollBarVisibility="Auto"/>
                             </Grid>
                         </Border>
                     </Grid>
@@ -428,7 +428,7 @@
                                     <RadioButton x:Name="ModeManual" Style="{StaticResource ChipRadio}" GroupName="mode" Content="🛠 MANUAL MODE"/>
                                 </StackPanel>
 
-                                <Border Background="#0D0D14" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,10,0,0">
+                                <Border Background="#111932" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,10,0,0">
                                     <StackPanel>
                                         <TextBlock Text="TERMINAL &amp; TOOLS" Style="{StaticResource StatLabel}" Margin="0,0,0,10"/>
                                         <WrapPanel>
@@ -487,7 +487,7 @@
                                         <TextBlock x:Name="TxtProfName" Text="Operator" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Txt}"/>
                                         <TextBlock x:Name="TxtProfHandle" Text="@operator" FontFamily="Consolas" FontSize="12" Foreground="{StaticResource RedHot}" Margin="0,2,0,0"/>
                                     </StackPanel>
-                                    <Border Style="{StaticResource Pill}" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="30,4,0,0" Background="#0E241C" BorderBrush="#1E4A39">
+                                    <Border Style="{StaticResource Pill}" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="30,4,0,0" Background="#0F2B24" BorderBrush="#1E5A4A">
                                         <TextBlock Text="✓ ACCOUNT ACTIVE" FontFamily="Consolas" FontSize="9.5" Foreground="{StaticResource Green}"/>
                                     </Border>
                                 </StackPanel>
@@ -520,7 +520,7 @@
                     <Border Grid.Row="1" Style="{StaticResource Card}" Padding="14">
                         <Grid>
                             <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                            <TextBox x:Name="TxtLogsBig" Style="{StaticResource InputArea}" IsReadOnly="True" Background="#0A0A0F" BorderThickness="0" Padding="4" FontSize="11.5" Foreground="#C9C9D8" VerticalScrollBarVisibility="Auto"/>
+                            <TextBox x:Name="TxtLogsBig" Style="{StaticResource InputArea}" IsReadOnly="True" Background="#0B1228" BorderThickness="0" Padding="4" FontSize="11.5" Foreground="#CBD5F0" VerticalScrollBarVisibility="Auto"/>
                             <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
                                 <Button Content="Copy log" Style="{StaticResource GhostBtn}" Padding="12,7" Click="CopyLog_Click"/>
                                 <Button Content="Save log…" Style="{StaticResource GhostBtn}" Padding="12,7" Margin="8,0,0,0" Click="SaveLog_Click"/>
@@ -531,7 +531,7 @@
             </Grid>
 
             <!-- CONSOLE DOCK -->
-            <Border Grid.Row="2" Background="#07070B" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0">
+            <Border Grid.Row="2" Background="#070A17" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0">
                 <Grid>
                     <Grid.RowDefinitions><RowDefinition Height="30"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                     <Grid Margin="22,0,14,0">
@@ -544,7 +544,7 @@
                             <Button Content="CLEAR" Click="ClearLog_Click" Style="{StaticResource TinyBtn}"/>
                         </StackPanel>
                     </Grid>
-                    <TextBox x:Name="TxtLog" Grid.Row="1" IsReadOnly="True" Background="Transparent" Foreground="#B9B9C9" BorderThickness="0" FontFamily="Consolas" FontSize="11.5" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Margin="22,0,10,10" AcceptsReturn="True"/>
+                    <TextBox x:Name="TxtLog" Grid.Row="1" IsReadOnly="True" Background="Transparent" Foreground="#BFCBEA" BorderThickness="0" FontFamily="Consolas" FontSize="11.5" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Margin="22,0,10,10" AcceptsReturn="True"/>
                 </Grid>
             </Border>
         </Grid>

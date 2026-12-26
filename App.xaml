@@ -3,32 +3,59 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <!-- Palette -->
-        <SolidColorBrush x:Key="Bg" Color="#07070A"/>
-        <SolidColorBrush x:Key="Bg2" Color="#0B0B10"/>
-        <SolidColorBrush x:Key="Panel" Color="#0F0F16"/>
-        <SolidColorBrush x:Key="Panel2" Color="#14141D"/>
-        <SolidColorBrush x:Key="Line" Color="#23232E"/>
-        <SolidColorBrush x:Key="Line2" Color="#2E2E3C"/>
-        <SolidColorBrush x:Key="Red" Color="#E50914"/>
-        <SolidColorBrush x:Key="RedHot" Color="#FF3B3B"/>
-        <SolidColorBrush x:Key="Txt" Color="#F4F4F7"/>
-        <SolidColorBrush x:Key="Muted" Color="#9C9CAB"/>
-        <SolidColorBrush x:Key="Dim" Color="#6E6E7C"/>
+        <!-- Palette — ROXX Aurora (indigo / cyan / violet / crimson) -->
+        <SolidColorBrush x:Key="Bg" Color="#070A17"/>
+        <SolidColorBrush x:Key="Bg2" Color="#0C1024"/>
+        <SolidColorBrush x:Key="Panel" Color="#101731"/>
+        <SolidColorBrush x:Key="Panel2" Color="#16203F"/>
+        <SolidColorBrush x:Key="Line" Color="#24335C"/>
+        <SolidColorBrush x:Key="Line2" Color="#30437A"/>
+        <SolidColorBrush x:Key="Red" Color="#FF2D55"/>
+        <SolidColorBrush x:Key="RedHot" Color="#FF6B8A"/>
+        <SolidColorBrush x:Key="Txt" Color="#F5F7FF"/>
+        <SolidColorBrush x:Key="Muted" Color="#A6B3D6"/>
+        <SolidColorBrush x:Key="Dim" Color="#7484AD"/>
         <SolidColorBrush x:Key="Green" Color="#2EE6A6"/>
-        <SolidColorBrush x:Key="Amber" Color="#FFB020"/>
+        <SolidColorBrush x:Key="Amber" Color="#FFB23E"/>
+        <SolidColorBrush x:Key="Cyan" Color="#22D3EE"/>
+        <SolidColorBrush x:Key="Violet" Color="#A78BFA"/>
+        <SolidColorBrush x:Key="Pink" Color="#F472B6"/>
+        <SolidColorBrush x:Key="Gold" Color="#FBBF24"/>
         <LinearGradientBrush x:Key="RedGrad" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#FF2A1A" Offset="0"/>
-            <GradientStop Color="#C40000" Offset="1"/>
+            <GradientStop Color="#FF2D55" Offset="0"/>
+            <GradientStop Color="#B23BFF" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="AccentGrad" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#22D3EE" Offset="0"/>
+            <GradientStop Color="#A78BFA" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="WarmGrad" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#FFB23E" Offset="0"/>
+            <GradientStop Color="#FF2D55" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="HeroGrad" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#2C0509" Offset="0"/>
-            <GradientStop Color="#0C0C12" Offset="0.58"/>
-            <GradientStop Color="#14060B" Offset="1"/>
+            <GradientStop Color="#1C1248" Offset="0"/>
+            <GradientStop Color="#0B1838" Offset="0.52"/>
+            <GradientStop Color="#2B0A28" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="WindowGrad" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#070A17" Offset="0"/>
+            <GradientStop Color="#0A1026" Offset="0.55"/>
+            <GradientStop Color="#130A25" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="SidebarGrad" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#080D20" Offset="0"/>
+            <GradientStop Color="#0D1330" Offset="0.6"/>
+            <GradientStop Color="#120C28" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="NavGrad" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#2B1A63" Offset="0"/>
+            <GradientStop Color="#132448" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="BarGrad" StartPoint="0,0" EndPoint="1,0">
-            <GradientStop Color="#FF2A1A" Offset="0"/>
-            <GradientStop Color="#E50914" Offset="1"/>
+            <GradientStop Color="#22D3EE" Offset="0"/>
+            <GradientStop Color="#A78BFA" Offset="0.55"/>
+            <GradientStop Color="#FF2D55" Offset="1"/>
         </LinearGradientBrush>
 
         <!-- Text -->
@@ -64,7 +91,7 @@
             <Setter Property="FontSize" Value="10.5"/>
         </Style>
         <Style x:Key="StatLabel" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource Dim}"/>
+            <Setter Property="Foreground" Value="#7DD3FC"/>
             <Setter Property="FontFamily" Value="Consolas"/>
             <Setter Property="FontSize" Value="10.5"/>
         </Style>
@@ -93,7 +120,7 @@
             <Setter Property="Padding" Value="20,16"/>
         </Style>
         <Style x:Key="Pill" TargetType="Border">
-            <Setter Property="Background" Value="#0F0F18"/>
+            <Setter Property="Background" Value="#121B3A"/>
             <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="999"/>
@@ -131,7 +158,7 @@
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Padding" Value="16,10"/>
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Background" Value="#14141D"/>
+            <Setter Property="Background" Value="#16203F"/>
             <Setter Property="BorderBrush" Value="{StaticResource Line2}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Template">
@@ -141,8 +168,8 @@
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#1D1D29"/></Trigger>
-                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Background" Value="#0F0F17"/></Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#1D2B55"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Background" Value="#121A36"/></Trigger>
                             <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.35"/></Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -165,7 +192,7 @@
                             <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#171722"/></Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#17234A"/></Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -186,7 +213,7 @@
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#1B1B26"/><Setter Property="Foreground" Value="White"/></Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#1B2850"/><Setter Property="Foreground" Value="White"/></Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -215,13 +242,13 @@
                                     <ColumnDefinition Width="3"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <Border x:Name="bar" Width="3" Height="18" CornerRadius="2" Background="{StaticResource RedHot}" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                                <Border x:Name="bar" Width="3" Height="22" CornerRadius="2" Background="{StaticResource AccentGrad}" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Left"/>
                                 <ContentPresenter Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center"/>
                             </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#1B0A0D"/>
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource NavGrad}"/>
                                 <Setter Property="Foreground" Value="White"/>
                                 <Setter TargetName="bar" Property="Visibility" Value="Visible"/>
                             </Trigger>
@@ -230,7 +257,7 @@
                                     <Condition Property="IsMouseOver" Value="True"/>
                                     <Condition Property="IsChecked" Value="False"/>
                                 </MultiTrigger.Conditions>
-                                <Setter TargetName="bd" Property="Background" Value="#111119"/>
+                                <Setter TargetName="bd" Property="Background" Value="#131C3C"/>
                                 <Setter Property="Foreground" Value="{StaticResource Txt}"/>
                             </MultiTrigger>
                         </ControlTemplate.Triggers>
@@ -248,17 +275,18 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="bd" Background="#12121B" BorderBrush="{StaticResource Line2}" BorderThickness="1" CornerRadius="8" Padding="12,7">
+                        <Border x:Name="bd" Background="#152145" BorderBrush="{StaticResource Line2}" BorderThickness="1" CornerRadius="8" Padding="12,7">
                             <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#3A0A0E"/>
-                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource RedHot}"/>
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource NavGrad}"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Cyan}"/>
                                 <Setter Property="Foreground" Value="White"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#1A1A25"/>
+                                <Setter TargetName="bd" Property="Background" Value="#1C2A52"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#3C6BA8"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -268,14 +296,14 @@
 
         <!-- Inputs -->
         <Style x:Key="Input" TargetType="TextBox">
-            <Setter Property="Background" Value="#0A0A0F"/>
+            <Setter Property="Background" Value="#0B1228"/>
             <Setter Property="Foreground" Value="{StaticResource Txt}"/>
             <Setter Property="BorderBrush" Value="{StaticResource Line2}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="12,9"/>
             <Setter Property="FontSize" Value="13"/>
-            <Setter Property="CaretBrush" Value="{StaticResource RedHot}"/>
-            <Setter Property="SelectionBrush" Value="#7A1010"/>
+            <Setter Property="CaretBrush" Value="{StaticResource Cyan}"/>
+            <Setter Property="SelectionBrush" Value="#4C2A8A"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">
@@ -284,7 +312,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource RedHot}"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Cyan}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -298,13 +326,13 @@
             <Setter Property="FontFamily" Value="Consolas"/>
         </Style>
         <Style x:Key="InputPwd" TargetType="PasswordBox">
-            <Setter Property="Background" Value="#0A0A0F"/>
+            <Setter Property="Background" Value="#0B1228"/>
             <Setter Property="Foreground" Value="{StaticResource Txt}"/>
             <Setter Property="BorderBrush" Value="{StaticResource Line2}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="12,9"/>
             <Setter Property="FontSize" Value="13"/>
-            <Setter Property="CaretBrush" Value="{StaticResource RedHot}"/>
+            <Setter Property="CaretBrush" Value="{StaticResource Cyan}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="PasswordBox">
@@ -313,7 +341,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource RedHot}"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Cyan}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -350,8 +378,8 @@
                                         <ContentPresenter/>
                                     </Border>
                                     <ControlTemplate.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="#15151F"/></Trigger>
-                                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="bd" Property="Background" Value="#240B0E"/></Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="#152044"/></Trigger>
+                                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="bd" Property="Background" Value="#2A1654"/></Trigger>
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
                             </Setter.Value>

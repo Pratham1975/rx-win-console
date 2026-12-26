@@ -33,7 +33,7 @@ public partial class MainWindow : Window
     private bool _busy = false, _statusBusy = false, _editing = false, _suppressList = false;
     private string _distro = null;
     private bool _wslPresent = false, _stackReady = false, _arsenalReady = false;
-    private string _selectedProvider = "OpenRouter";
+    private string _selectedProvider = "ROXX Free (managed)";
     private string _filter = "all";
 
     public MainWindow()
@@ -342,6 +342,19 @@ public partial class MainWindow : Window
             if (File.Exists(path)) _providers = JsonSerializer.Deserialize<List<ProviderConfig>>(File.ReadAllText(path), _json) ?? new();
         }
         catch { _providers = new(); }
+        // Default engine: ROXX Free (OpenCode free models, auth handled by the engine — zero keys)
+        if (_providers.Count == 0 || !_providers.Any(p => p.Active))
+        {
+            const string freeName = "ROXX Free (managed)";
+            var existing = _providers.FirstOrDefault(p => p.Provider == freeName);
+            if (existing == null)
+            {
+                existing = new ProviderConfig { Provider = freeName, Model = "opencode/deepseek-v4.1-flash-free", Active = true };
+                _providers.Insert(0, existing);
+            }
+            foreach (var p in _providers) p.Active = ReferenceEquals(p, existing);
+            SaveProviders();
+        }
     }
 
     private void SaveProviders()
@@ -385,13 +398,26 @@ public partial class MainWindow : Window
     {
         var preset = Providers.Get(name);
         var cfg = _providers.FirstOrDefault(p => p.Provider == name);
+        bool managed = string.IsNullOrEmpty(preset.EnvVar);
         TxtModel.Text = cfg != null && !string.IsNullOrEmpty(cfg.Model) ? cfg.Model : preset.DefaultModel;
-        TxtBaseUrl.Text = cfg != null ? (cfg.BaseUrl ?? "") : (preset.DefaultBase ?? "");
-        PwdApiKey.Password = cfg?.ApiKey ?? "";
-        string hint = string.IsNullOrEmpty(preset.EnvVar) ? "" : $"WSL env: {preset.EnvVar} · ";
-        if (!string.IsNullOrEmpty(preset.Note)) hint += preset.Note + " ";
-        TxtKeyHint.Text = hint + "Stored locally in %AppData%\\RoxxSlave. Leave blank to keep an existing key.";
-        TxtProviderMsg.Text = cfg != null ? "Editing saved provider." : "New provider — set model & key, then save.";
+        TxtBaseUrl.Text = managed ? "" : (cfg != null ? (cfg.BaseUrl ?? "") : (preset.DefaultBase ?? ""));
+        PwdApiKey.Password = managed ? "" : (cfg?.ApiKey ?? "");
+        if (TxtBaseUrl != null) TxtBaseUrl.IsEnabled = !managed;
+        if (PwdApiKey != null) PwdApiKey.IsEnabled = !managed;
+        if (managed)
+        {
+            if (TxtModelHint != null) TxtModelHint.Text = "Free models: opencode/deepseek-v4.1-flash-free · opencode/big-pickle · opencode/hy4-flash-free · opencode/nemotron-3.5-lightning-free";
+            TxtKeyHint.Text = "No API key needed — the ROXX engine handles free-model authentication. Just pick a free model and save.";
+            TxtProviderMsg.Text = cfg == null ? "ROXX Free is the default engine — press Save to arm it." : "ROXX Free — zero setup, engine-managed, no key required.";
+        }
+        else
+        {
+            if (TxtModelHint != null) TxtModelHint.Text = "Model ID as the provider expects it (e.g. anthropic/claude-sonnet-4.5, gpt-5, gemini-2.5-pro, deepseek-chat)";
+            string hint = $"WSL env: {preset.EnvVar} · ";
+            if (!string.IsNullOrEmpty(preset.Note)) hint += preset.Note + " ";
+            TxtKeyHint.Text = hint + "Stored locally in %AppData%\\RoxxSlave. Leave blank to keep an existing key.";
+            TxtProviderMsg.Text = cfg != null ? "Editing saved provider." : "New provider — set model & key, then save.";
+        }
     }
 
     private void RefreshProviderList()
@@ -400,7 +426,7 @@ public partial class MainWindow : Window
         var rows = _providers.Select(p => new ProviderRow
         {
             Display = p.Provider + (p.Active ? "   ● ACTIVE" : ""),
-            Sub = p.Model + "  ·  " + (string.IsNullOrEmpty(p.ApiKey) ? "no key" : "key stored"),
+            Sub = p.Model + "  ·  " + (string.IsNullOrEmpty(Providers.Get(p.Provider).EnvVar) ? "free · engine-managed · no key" : (string.IsNullOrEmpty(p.ApiKey) ? "no key" : "key stored")),
             Config = p
         }).ToList();
         LstProviders.ItemsSource = rows;
@@ -421,21 +447,32 @@ public partial class MainWindow : Window
     private void SaveProvider_Click(object sender, RoutedEventArgs e)
     {
         var preset = Providers.Get(_selectedProvider);
+        bool managed = string.IsNullOrEmpty(preset.EnvVar);
         string model = TxtModel.Text.Trim();
+        if (model.Length == 0 && managed) model = preset.DefaultModel;
         if (model.Length == 0) { TxtProviderMsg.Text = "Enter a model id first."; return; }
+        if (managed && !model.Contains("/")) model = "opencode/" + model;
         var cfg = _providers.FirstOrDefault(p => p.Provider == preset.Name);
         if (cfg == null) { cfg = new ProviderConfig { Provider = preset.Name }; _providers.Add(cfg); }
         cfg.Model = model;
-        cfg.BaseUrl = TxtBaseUrl.Text.Trim();
-        string key = PwdApiKey.Password.Trim();
-        if (key.Length > 0) cfg.ApiKey = key;
+        if (managed) { cfg.ApiKey = ""; cfg.BaseUrl = ""; }
+        else
+        {
+            cfg.BaseUrl = TxtBaseUrl.Text.Trim();
+            string key = PwdApiKey.Password.Trim();
+            if (key.Length > 0) cfg.ApiKey = key;
+        }
         foreach (var p in _providers) p.Active = ReferenceEquals(p, cfg);
         SaveProviders();
         RefreshProviderList();
         ApplyStatusUi();
         UpdateDeployEngineText();
-        TxtProviderMsg.Text = $"Saved. {preset.Name} · {cfg.Model} is now the active engine.";
-        Log($"AI engine set: {preset.Name} / {cfg.Model} · key {(string.IsNullOrEmpty(cfg.ApiKey) ? "missing" : "stored")}");
+        TxtProviderMsg.Text = managed
+            ? $"Saved. ROXX Free · {cfg.Model} is now the active engine — no API key needed (auth handled by the engine)."
+            : $"Saved. {preset.Name} · {cfg.Model} is now the active engine.";
+        Log(managed
+            ? $"AI engine set: ROXX Free / {cfg.Model} · engine-managed auth (no key)"
+            : $"AI engine set: {preset.Name} / {cfg.Model} · key {(string.IsNullOrEmpty(cfg.ApiKey) ? "missing" : "stored")}");
     }
 
     private void ClearKey_Click(object sender, RoutedEventArgs e)
@@ -458,7 +495,10 @@ public partial class MainWindow : Window
         TxtStatEngineSub.Text = active == null ? "no provider selected" : active.Provider + " · active";
         TxtActiveProvider.Text = active == null ? "No provider selected" : active.Provider;
         TxtActiveModel.Text = active == null ? "Set a provider to arm the AI engine." : active.Model;
-        TxtActiveBase.Text = active == null ? "" : (string.IsNullOrEmpty(active.BaseUrl) ? "Default endpoint" : active.BaseUrl) + (string.IsNullOrEmpty(active.ApiKey) ? "  ·  key missing" : "  ·  key stored");
+        bool activeManaged = active != null && string.IsNullOrEmpty(Providers.Get(active.Provider).EnvVar);
+        TxtActiveBase.Text = active == null ? "" : activeManaged
+            ? "Free hosted model · auth handled by the engine · no API key needed"
+            : (string.IsNullOrEmpty(active.BaseUrl) ? "Default endpoint" : active.BaseUrl) + (string.IsNullOrEmpty(active.ApiKey) ? "  ·  key missing" : "  ·  key stored");
     }
 
     // ============================================================ status / WSL detection
@@ -791,10 +831,12 @@ public partial class MainWindow : Window
                 sb.AppendLine($"export OPENAI_API_KEY='{EscapeSingle(p.ApiKey)}'");
         }
         var active = _providers.FirstOrDefault(p => p.Active);
+        bool managedActive = active != null && string.IsNullOrEmpty(Providers.Get(active.Provider).EnvVar);
         if (active != null)
         {
             sb.AppendLine($"export ROXX_ACTIVE_PROVIDER='{EscapeSingle(active.Provider)}'");
             sb.AppendLine($"export ROXX_ACTIVE_MODEL='{EscapeSingle(active.Model)}'");
+            if (managedActive) sb.AppendLine($"export ROXX_ACTIVE_BACKEND_MODEL='{EscapeSingle(active.Model)}'");
             if (!string.IsNullOrEmpty(active.BaseUrl)) sb.AppendLine($"export ROXX_ACTIVE_BASE_URL='{EscapeSingle(active.BaseUrl)}'");
         }
         var env = sb.ToString();
@@ -808,8 +850,19 @@ public partial class MainWindow : Window
 
         if (active != null)
         {
-            var ae = JsonSerializer.Serialize(new { provider = active.Provider, model = active.Model, baseUrl = active.BaseUrl }, _json);
+            object aeObj = managedActive
+                ? (object)new { provider = active.Provider, model = active.Model, baseUrl = active.BaseUrl, backendModel = active.Model, managedBy = "roxx-free-engine", updatedAt = DateTime.Now.ToString("o") }
+                : new { provider = active.Provider, model = active.Model, baseUrl = active.BaseUrl };
+            var ae = JsonSerializer.Serialize(aeObj, _json);
             await RunWslBashBinary("cat > ~/.roxx-slave/active-engine.json", Encoding.UTF8.GetBytes(ae));
+            if (managedActive)
+            {
+                // Make the engine default to the selected free model too (auth stays engine-managed).
+                string modelEsc = active.Model.Replace("\\", "\\\\").Replace("&", "\\&").Replace("|", "\\|");
+                var sync = "f=\"$HOME/.config/opencode/opencode.jsonc\"; if [ -f \"$f\" ]; then sed -i -E 's|(\"model\"[[:space:]]*:[[:space:]]*\")[^\"]+|\\1" + modelEsc + "|' \"$f\" && echo ROXX_MODEL_SYNCED; fi";
+                var sr = await RunWslBashCapture(sync);
+                Log((sr.stdout ?? "").Contains("ROXX_MODEL_SYNCED") ? $"Free engine default synced: {active.Model} (auth engine-managed, no key)." : "Free engine active (config sync skipped).");
+            }
             Log($"Active engine: {active.Provider} · {active.Model}");
         }
     }

@@ -34,6 +34,7 @@ public static class Providers
 {
     public static readonly List<ProviderPreset> Presets = new()
     {
+        new() { Name = "ROXX Free (managed)", EnvVar = "", DefaultModel = "opencode/deepseek-v4.1-flash-free", Note = "Free hosted models — authentication handled by the ROXX engine. No API key needed." },
         new() { Name = "OpenRouter", EnvVar = "OPENROUTER_API_KEY", DefaultModel = "anthropic/claude-sonnet-4.5" },
         new() { Name = "Anthropic", EnvVar = "ANTHROPIC_API_KEY", DefaultModel = "claude-sonnet-4-5" },
         new() { Name = "OpenAI", EnvVar = "OPENAI_API_KEY", DefaultModel = "gpt-5" },

@@ -255,6 +255,11 @@ The build embeds `Assets/manifest.json` + `Assets/roxx-payload.tar.gz` into the 
 
 ---
 
+## 🎨 ROXX Aurora UI + ROXX Free default engine (v1.1)
+
+- **Default engine: ROXX Free (managed)** — the console ships running on free hosted models (`opencode/deepseek-v4.1-flash-free`, `opencode/big-pickle`, `opencode/hy4-flash-free`, `opencode/nemotron-3.5-lightning-free`) with authentication fully handled by the engine. **No API keys required.** Optional bring-your-own-key providers remain available in AI Engine.
+- **ROXX Aurora UI** — redesigned palette: deep indigo surfaces, cyan→violet→crimson gradients, colored stat cards, glowing hero, gradient nav, cyan focus states. The user-facing brand stays **ROXX'S SLAVE**.
+
 ## 📌 Project status — 92% complete (v1.0.1)
 
 **All known launch blockers are fixed.** v1.0.1 rebuilds the Windows console with a WIC-compatible icon (fixes the startup XAML image-decoder crash) — verified launching on Windows 11 with title `ROXX'S SLAVE - Operator Console`.
