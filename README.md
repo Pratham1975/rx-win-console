@@ -252,3 +252,22 @@ The build embeds `Assets/manifest.json` + `Assets/roxx-payload.tar.gz` into the 
 *Find what scanners miss. ☠*
 
 </div>
+
+---
+
+## 📌 Project status — 92% complete (v1.0.1)
+
+**All known launch blockers are fixed.** v1.0.1 rebuilds the Windows console with a WIC-compatible icon (fixes the startup XAML image-decoder crash) — verified launching on Windows 11 with title `ROXX'S SLAVE - Operator Console`.
+
+| Area | State |
+|---|---|
+| Windows WPF console (self-contained .exe, WSL2 bootstrap, 14 providers, deploy/hunt/account/logs) | ✅ shipped (95%) |
+| `roxx-agent` — Kali WSL terminal console (curses TUI, 6 pages + live dock) | ✅ shipped |
+| ROXX Arsenal — 10,766 real `SKILL.md` skills + manifest | ✅ shipped |
+| ROXX CVE Vault — 453,800 CVEs offline + `roxx-cve` | ✅ shipped |
+| `roxx-evolve` — daily CISA KEV + NVD learner (cron 08:00 IST) | ✅ shipped |
+| Titanium any-model hunt protocol + enhanced ROXX ABYSS OpenCode theme | ✅ shipped |
+| Next 8%: broader Windows test matrix, CI, more payload playbooks, docs polish | 🔄 open |
+
+**🤝 Want to collaborate?** AppSec hunters, WPF/TUI engineers, detection-content authors and automation builders are welcome — open an issue/PR or DM me on LinkedIn.
+
