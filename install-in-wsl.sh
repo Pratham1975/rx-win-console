@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 # ROXX'S SLAVE — direct WSL/Linux installer (same payload as the Windows console).
-# Usage: bash install-in-wsl.sh [--key sk-OMNIROUTE_KEY]
+# Usage: bash install-in-wsl.sh   (plain OpenCode; prerequisites installed automatically via prereq.sh --yes)
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-KEY=""
+# plain OpenCode setup: no API key / gateway required; prerequisites are installed via prereq.sh
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --key) KEY="${2:-}"; shift ;;
-    *) KEY="$1" ;;
+    --key) shift 2 ;; # legacy flag accepted for compatibility (ignored)
   esac
   shift
 done
@@ -17,7 +16,8 @@ echo "[*] Extracting embedded payload (repo + 50,000 real SKILL.md skills + Tita
 tar -xzf "$HERE/Assets/roxx-payload.tar.gz" -C "$TMP"
 cd "$TMP"
 echo "[*] Running ROXX installer…"
-if [[ -n "$KEY" ]]; then bash install.sh --key "$KEY" --non-interactive; else bash install.sh --non-interactive; fi
+bash prereq.sh --yes
+bash install.sh --non-interactive
 echo "[*] Verifying ROXX arsenal + any-model Titanium Protocol…"
 test -d "$HOME/.roxx-slave/arsenal/skills/titanium-hunt-protocol" || { mkdir -p "$HOME/.roxx-slave/arsenal"; cp -a arsenal/. "$HOME/.roxx-slave/arsenal/"; }
 for c in roxx-arsenal roxx-evolve roxx-cve; do install -m 755 "scripts/$c" "$HOME/.local/bin/$c"; done

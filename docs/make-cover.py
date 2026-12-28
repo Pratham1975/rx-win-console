@@ -95,9 +95,9 @@ pd.line([(box[0], box[1] + 30), (box[2], box[1] + 30)], fill=(120, 16, 16, 200),
 for i, c in enumerate([(255, 60, 60), (255, 150, 40), (60, 200, 90)]):
     pd.ellipse([box[0] + 14 + i * 18, box[1] + 10, box[0] + 24 + i * 18, box[1] + 20], fill=c)
 lines = [
-    ("$ bash install.sh --key sk-•••", (255, 110, 110, 240)),
-    ("[OK] opencode + omniroute", (150, 220, 160, 230)),
-    ("[OK] 12+ tools · brain · skills", (150, 220, 160, 230)),
+    ("$ bash prereq.sh --yes", (255, 110, 110, 240)),
+    ("[OK] prerequisites ready", (150, 220, 160, 230)),
+    ("[OK] plain opencode · 50k skills", (150, 220, 160, 230)),
     ("[OK] dashboard · autostart armed", (150, 220, 160, 230)),
 ]
 tf = mono(14)
@@ -157,7 +157,7 @@ for i, ln in enumerate(lines_sub):
 
 # feature chips
 chip_font = mono_b(16)
-chips = ["HUNT TOOLCHAIN", "25-PHASE HUNT", "AUTO-HEAL", "LIVE DASHBOARD", "OMNIROUTE"]
+chips = ["HUNT TOOLCHAIN", "25-PHASE HUNT", "AUTO-HEAL", "LIVE DASHBOARD", "PREREQ.SH"]
 cx, cy = 72, 464
 for c in chips:
     cw = int(d.textlength(c, font=chip_font))

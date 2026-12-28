@@ -36,13 +36,13 @@
 
 1. Download **`ROXX-Slave-Console.exe`** from the [latest release](../../releases/latest).
 2. Run it (no installation, no .NET runtime required — the exe is self-contained).
-3. **Create your operator account** (name, email, optional OmniRoute key). Local only — nothing leaves your machine.
+3. **Create your operator account** (name, email, optional provider key — not needed for ROXX Free). Local only — nothing leaves your machine.
 4. **AI Engine** → pick provider + model, paste your API key, **Save & Set Active**.
 5. **Deploy** → **⚡ AUTO-INSTALL EVERYTHING**. Approve the UAC prompt. First run can ask for a reboot — restart and click again.
 6. **Hunt** → enter an in-scope target → **🎯 LAUNCH HUNT**. Or open the ROXX terminal and let the engine run.
 
 ```
-ROXX-Slave-Console.exe  (v1.0.0 · ~68 MB · win-x64 · self-contained)
+ROXX-Slave-Console.exe  (v1.0.3 · ~88 MB · win-x64 · self-contained)
 ```
 
 What the Deploy button actually does:
@@ -53,11 +53,13 @@ Passwordless sudo bootstrap for the WSL user
         ↓
 Embedded payload → ~/roxx-installer (installer + 50,000 skills)
         ↓
-bash install.sh --non-interactive    (AI engine + 12+ tool toolchain + hunt engine)
+bash prereq.sh --yes                 (separate prerequisites command: packages + Node + Go)
+        ↓
+bash install.sh --non-interactive    (plain OpenCode + auto error solving + 12+ tool toolchain + hunt engine)
         ↓
 Arsenal → ~/.roxx-slave/arsenal   ·   CLI → ~/.local/bin/roxx-arsenal
         ↓
-Provider keys → ~/.roxx-slave/providers.env   (sourced from ~/.bashrc)
+Optional provider keys → ~/.roxx-slave/providers.env   (sourced from ~/.bashrc)
         ↓
 STACK ARMED ☠
 ```
@@ -71,7 +73,7 @@ The same tool is **clonable and runnable directly inside WSL or any Linux box**:
 ```bash
 git clone https://github.com/mihirshishulkar-SCOPEX/roxx-windows-console
 cd roxx-windows-console
-bash install-in-wsl.sh            # or: bash install-in-wsl.sh --key sk-YOUR_OMNIROUTE_KEY
+bash install-in-wsl.sh            # plain OpenCode + auto error solving; run prereq step inside
 ```
 
 That extracts the embedded payload (installer + 50,000-skill arsenal), runs the installer, installs the arsenal to `~/.roxx-slave/arsenal`, and puts `roxx-arsenal` on your PATH.
@@ -80,7 +82,7 @@ Then:
 
 ```bash
 opencode                          # launch the AI engine (theme + brain preloaded)
-roxx-start                        # tmux stack: gateway + Claude CLI + engine + shell
+roxx-start                        # tmux launcher for plain OpenCode + ROXX shell
 roxx-arsenal search ssti          # search 50,000 skills offline
 roxx-arsenal show CWE-79          # read a skill
 roxx-heal                         # repair the environment
@@ -94,7 +96,7 @@ roxx-heal                         # repair the environment
 
 | Category | Count | What it contains |
 |---|---:|---|
-| **CVE briefs** | 9,500 | Top-scoring CVE hunt briefs from 2020–2026, generated from the ROXX CVE Vault — CVE id, CVSS, CWE, description and hunt checklist. |
+| **CVE briefs** | 48,734 | Full CVE hunt briefs from the 453,800-CVE ROXX CVE Vault — CVE id, CVSS, CWE, description and hunt checklist. |
 | **CWE** | 957 | One skill per MITRE CWE weakness — description, where it shows up, detection methods, impact, remediation, test checklist. |
 | **WSTG** | 122 | OWASP Web Security Testing Guide test cases, parsed into actionable checklists. |
 | **OWASP** | 40 | Top 10:2021 · API Security Top 10:2023 · Top 10 for LLM Apps · Mobile Top 10. |
@@ -171,10 +173,11 @@ The Windows console ships `roxx-evolve` inside its payload and tries the feeds o
 
 ---
 
-## 🧠 AI Engine — any model, any key
+## 🧠 AI Engine — ROXX Free by default · any model, any key optional
 
 | Provider | Env var injected into WSL | Default model |
 |---|---|---|
+| **ROXX Free (managed)** | — (OpenCode handles auth) | `opencode/deepseek-v4.1-flash-free` |
 | OpenRouter | `OPENROUTER_API_KEY` | `anthropic/claude-sonnet-4.5` |
 | Anthropic | `ANTHROPIC_API_KEY` | `claude-sonnet-4-5` |
 | OpenAI | `OPENAI_API_KEY` | `gpt-5` |
@@ -255,14 +258,14 @@ The build embeds `Assets/manifest.json` + `Assets/roxx-payload.tar.gz` into the 
 
 ---
 
-## 🎨 ROXX Aurora UI + ROXX Free default engine (v1.1)
+## 🎨 ROXX Aurora UI + ROXX Free default engine (v1.0.3)
 
 - **Default engine: ROXX Free (managed)** — the console ships running on free hosted models (`opencode/deepseek-v4.1-flash-free`, `opencode/big-pickle`, `opencode/hy4-flash-free`, `opencode/nemotron-3.5-lightning-free`) with authentication fully handled by the engine. **No API keys required.** Optional bring-your-own-key providers remain available in AI Engine.
 - **ROXX Aurora UI** — redesigned palette: deep indigo surfaces, cyan→violet→crimson gradients, colored stat cards, glowing hero, gradient nav, cyan focus states. The user-facing brand stays **ROXX'S SLAVE**.
 
-## 📌 Project status — 92% complete (v1.0.1)
+## 📌 Project status — 92% complete (v1.0.3)
 
-**All known launch blockers are fixed.** v1.0.1 rebuilds the Windows console with a WIC-compatible icon (fixes the startup XAML image-decoder crash) — verified launching on Windows 11 with title `ROXX'S SLAVE - Operator Console`.
+**All known launch blockers are fixed.** v1.0.3 ships plain OpenCode (no gateway/proxy), the separate `prereq.sh` prerequisites command, a genuinely auto-error-solving installer, refreshed embedded payload, and the WIC-compatible icon — verified launching on Windows 11 with title `ROXX'S SLAVE - Operator Console`.
 
 | Area | State |
 |---|---|

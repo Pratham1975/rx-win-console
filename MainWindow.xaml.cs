@@ -290,7 +290,7 @@ public partial class MainWindow : Window
         p.Name = name;
         p.Email = email;
         p.Handle = handle.Length > 0 ? handle : email.Split('@')[0];
-        p.OmniKey = key;
+        p.ProviderKey = key;
         _profile = p;
         SaveProfile();
         _editing = false;
@@ -313,7 +313,7 @@ public partial class MainWindow : Window
         TxtAccName.Text = _profile.Name;
         TxtAccEmail.Text = _profile.Email;
         TxtAccHandle.Text = _profile.Handle;
-        PwdAccKey.Password = _profile.OmniKey ?? "";
+        PwdAccKey.Password = _profile.ProviderKey ?? "";
         ChkAuthorized.IsChecked = true;
         TxtAccError.Text = "";
         ApplyProfileUi();
@@ -407,7 +407,7 @@ public partial class MainWindow : Window
         if (managed)
         {
             if (TxtModelHint != null) TxtModelHint.Text = "Free models: opencode/deepseek-v4.1-flash-free · opencode/big-pickle · opencode/hy4-flash-free · opencode/nemotron-3.5-lightning-free";
-            TxtKeyHint.Text = "No API key needed — the ROXX engine handles free-model authentication. Just pick a free model and save.";
+            TxtKeyHint.Text = "No API key needed — OpenCode handles free-model authentication. Just pick a free model and save.";
             TxtProviderMsg.Text = cfg == null ? "ROXX Free is the default engine — press Save to arm it." : "ROXX Free — zero setup, engine-managed, no key required.";
         }
         else
@@ -523,7 +523,7 @@ public partial class MainWindow : Window
         TxtDashWsl.Text = _wslPresent ? "ONLINE" : "NOT INSTALLED";
         TxtDashDistro.Text = _distro ?? "none";
         TxtDashStack.Text = _stackReady ? "ARMED" : "not deployed";
-        TxtDashArsenal.Text = _arsenalReady ? "10,000+ skills installed" : "pending deploy";
+        TxtDashArsenal.Text = _arsenalReady ? "50,000+ skills installed" : "pending deploy";
         TxtDashArsenal.Foreground = _arsenalReady ? green : muted;
         TxtDashWsl.Foreground = _wslPresent ? green : red;
         TxtDashStack.Foreground = _stackReady ? green : muted;
@@ -535,7 +535,7 @@ public partial class MainWindow : Window
         TxtDepDistro.Foreground = _distro != null ? green : muted;
         TxtDepStack.Text = _stackReady ? "ARMED" : "not deployed";
         TxtDepStack.Foreground = _stackReady ? green : muted;
-        TxtDepArsenal.Text = _arsenalReady ? "10,000+ INSTALLED" : "pending";
+        TxtDepArsenal.Text = _arsenalReady ? "50,000+ INSTALLED" : "pending";
         TxtDepArsenal.Foreground = _arsenalReady ? green : muted;
     }
 
@@ -578,7 +578,7 @@ public partial class MainWindow : Window
                 _stackReady = o.Contains("ROXX_BRAIN_OK") || o.Contains("ROXX_CONFIG_OK");
                 _arsenalReady = o.Contains("ROXX_ARSENAL_OK");
                 Log(_stackReady ? "ROXX stack detected in WSL." : "ROXX stack not deployed yet.");
-                if (_stackReady && !_arsenalReady) Log("Arsenal not installed — deploy the stack to install 10,000+ skills.");
+                if (_stackReady && !_arsenalReady) Log("Arsenal not installed — deploy the stack to install 50,000+ skills.");
             }
             ApplyStatusUi();
             UpdateDeployEngineText();
@@ -789,13 +789,16 @@ public partial class MainWindow : Window
             }
             Log("Embedded payload extracted to ~/roxx-installer.");
 
-            SetDeployProgress(30, "Running ROXX installer — engine + toolchain download; this can take several minutes…");
-            string key = (_profile?.OmniKey ?? "").Trim();
-            string keyArg = key.Length > 0 ? "--key '" + EscapeSingle(key) + "' " : "";
-            var inst = await RunWslBashStreaming($"cd ~/roxx-installer && bash install.sh {keyArg}--non-interactive", line => Log("  " + line));
+            SetDeployProgress(30, "Installing prerequisites (prereq.sh) — packages + Node 20 + Go; this can take a few minutes…");
+            // plain OpenCode setup: prerequisites via separate command, then self-healing install (no key / gateway needed)
+            Log("Running prerequisite installer (prereq.sh --yes)…");
+            var pre = await RunWslBashStreaming("cd ~/roxx-installer && bash prereq.sh --yes", line => Log("  " + line));
+            Log("Prereq exit code: " + pre.code);
+            SetDeployProgress(55, "Running self-healing installer (plain OpenCode, auto error solving)…");
+            var inst = await RunWslBashStreaming("cd ~/roxx-installer && bash install.sh --non-interactive", line => Log("  " + line));
             Log("Installer exit code: " + inst.code);
 
-            SetDeployProgress(82, "Installing 50,000 real SKILL.md skills + Titanium Protocol…");
+            SetDeployProgress(82, "Verifying 50,000 real SKILL.md skills + Titanium Protocol…");
             var post = "set -e; mkdir -p ~/.roxx-slave ~/.local/bin; if [ ! -d ~/.roxx-slave/arsenal/skills/titanium-hunt-protocol ]; then mkdir -p ~/.roxx-slave/arsenal/skills; cp -a ~/roxx-installer/arsenal/. ~/.roxx-slave/arsenal/; fi; for s in titanium-hunt-protocol roxx-arsenal-navigator; do mkdir -p ~/.config/opencode/skills/$s; cp -f ~/.roxx-slave/arsenal/skills/$s/SKILL.md ~/.config/opencode/skills/$s/SKILL.md 2>/dev/null || true; done; for c in roxx-arsenal roxx-evolve roxx-cve; do cp -f ~/roxx-installer/scripts/$c ~/.local/bin/$c 2>/dev/null || true; chmod +x ~/.local/bin/$c 2>/dev/null || true; done; test -d ~/.roxx-slave/arsenal/skills/titanium-hunt-protocol && test -x ~/.local/bin/roxx-arsenal && test -x ~/.local/bin/roxx-evolve && echo ROXX_ARSENAL_INSTALLED";
             var ar = await RunWslBashStreaming(post, line => Log("  " + line));
             Log((ar.stdout ?? "").Contains("ROXX_ARSENAL_INSTALLED") ? "Arsenal (50,000 SKILL.md skills) + roxx-arsenal/roxx-evolve/roxx-cve installed." : "Arsenal copy reported an issue.");
