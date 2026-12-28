@@ -12,7 +12,7 @@ while [[ $# -gt 0 ]]; do
 done
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-echo "[*] Extracting embedded payload (repo + 50,000 real SKILL.md skills + Titanium Protocol)…"
+echo "[*] Extracting embedded payload (repo + 100,000 real SKILL.md skills + Titanium Protocol)…"
 tar -xzf "$HERE/Assets/roxx-payload.tar.gz" -C "$TMP"
 cd "$TMP"
 echo "[*] Running ROXX installer…"

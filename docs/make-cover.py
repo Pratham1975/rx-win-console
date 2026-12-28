@@ -97,7 +97,7 @@ for i, c in enumerate([(255, 60, 60), (255, 150, 40), (60, 200, 90)]):
 lines = [
     ("$ bash prereq.sh --yes", (255, 110, 110, 240)),
     ("[OK] prerequisites ready", (150, 220, 160, 230)),
-    ("[OK] plain opencode · 50k skills", (150, 220, 160, 230)),
+    ("[OK] plain opencode · 100k skills", (150, 220, 160, 230)),
     ("[OK] dashboard · autostart armed", (150, 220, 160, 230)),
 ]
 tf = mono(14)

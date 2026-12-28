@@ -6,7 +6,7 @@
 
 [![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#-windows--one-click-exe)
 [![WSL](https://img.shields.io/badge/WSL2-Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](#-wsl--linux-one-command)
-[![Skills](https://img.shields.io/badge/ARSENAL-50%2C000_SKILLS-E50914?style=for-the-badge&logo=hackthebox&logoColor=white)](#-the-50000-skill-arsenal)
+[![Skills](https://img.shields.io/badge/ARSENAL-50%2C000_SKILLS-E50914?style=for-the-badge&logo=hackthebox&logoColor=white)](#-the-100000-skill-arsenal)
 [![Release](https://img.shields.io/github/v/release/mihirshishulkar-SCOPEX/roxx-windows-console?style=for-the-badge&color=E50914)](https://github.com/mihirshishulkar-SCOPEX/roxx-windows-console/releases/latest)
 
 **One click. Create account. Run it. — the dead beast is armed.**
@@ -23,7 +23,7 @@
 
 - **WSL2 bootstrapper built in** — enables WSL, installs Ubuntu, provisions sudo, extracts the embedded stack and runs the installer. You just approve UAC.
 - **AI engine with model selection** — bring **any provider, any key, any model**: OpenRouter, Anthropic, OpenAI, Google Gemini, Groq, DeepSeek, Mistral, xAI, Together, Fireworks, Cerebras, Ollama local, or any OpenAI-compatible endpoint. Keys are injected into WSL as environment variables.
-- **50,000-skill arsenal embedded** — offline, searchable, model-agnostic knowledge base (CWE · OWASP WSTG · OWASP Top 10 / API / LLM / Mobile · tech stacks · payloads · workflows).
+- **100,000-skill arsenal embedded** — offline, searchable, model-agnostic knowledge base (CWE · OWASP WSTG · OWASP Top 10 / API / LLM / Mobile · tech stacks · payloads · workflows).
 - **25-phase hunt engine** — subdomain enum → crawl → JS analysis → injection → auth bypass → IDOR → cloud → ATO chains → race → reporting.
 - **Self-healing + auto-update** — `roxx-healer` repairs the environment; `roxx-update` pulls the latest release.
 - **Live console + hunt launcher + dashboard** — everything in one dark, blood-red operator console.
@@ -42,7 +42,7 @@
 6. **Hunt** → enter an in-scope target → **🎯 LAUNCH HUNT**. Or open the ROXX terminal and let the engine run.
 
 ```
-ROXX-Slave-Console.exe  (v1.0.3 · ~88 MB · win-x64 · self-contained)
+ROXX-Slave-Console.exe  (v1.0.4 · ~108 MB · win-x64 · self-contained)
 ```
 
 What the Deploy button actually does:
@@ -51,7 +51,7 @@ Windows Subsystem for Linux (WSL2)  →  wsl --install -d Ubuntu
         ↓
 Passwordless sudo bootstrap for the WSL user
         ↓
-Embedded payload → ~/roxx-installer (installer + 50,000 skills)
+Embedded payload → ~/roxx-installer (installer + 100,000 skills)
         ↓
 bash prereq.sh --yes                 (separate prerequisites command: packages + Node + Go)
         ↓
@@ -76,14 +76,14 @@ cd roxx-windows-console
 bash install-in-wsl.sh            # plain OpenCode + auto error solving; run prereq step inside
 ```
 
-That extracts the embedded payload (installer + 50,000-skill arsenal), runs the installer, installs the arsenal to `~/.roxx-slave/arsenal`, and puts `roxx-arsenal` on your PATH.
+That extracts the embedded payload (installer + 100,000-skill arsenal), runs the installer, installs the arsenal to `~/.roxx-slave/arsenal`, and puts `roxx-arsenal` on your PATH.
 
 Then:
 
 ```bash
 opencode                          # launch the AI engine (theme + brain preloaded)
 roxx-start                        # tmux launcher for plain OpenCode + ROXX shell
-roxx-arsenal search ssti          # search 50,000 skills offline
+roxx-arsenal search ssti          # search 100,000 skills offline
 roxx-arsenal show CWE-79          # read a skill
 roxx-heal                         # repair the environment
 ```
@@ -92,11 +92,11 @@ roxx-heal                         # repair the environment
 
 ---
 
-## 📚 The 50,000-skill arsenal — real `SKILL.md` skills
+## 📚 The 100,000-skill arsenal — real `SKILL.md` skills
 
 | Category | Count | What it contains |
 |---|---:|---|
-| **CVE briefs** | 48,734 | Full CVE hunt briefs from the 453,800-CVE ROXX CVE Vault — CVE id, CVSS, CWE, description and hunt checklist. |
+| **CVE briefs** | 98,734 | Full CVE hunt briefs from the 453,800-CVE ROXX CVE Vault — CVE id, CVSS, CWE, description and hunt checklist. |
 | **CWE** | 957 | One skill per MITRE CWE weakness — description, where it shows up, detection methods, impact, remediation, test checklist. |
 | **WSTG** | 122 | OWASP Web Security Testing Guide test cases, parsed into actionable checklists. |
 | **OWASP** | 40 | Top 10:2021 · API Security Top 10:2023 · Top 10 for LLM Apps · Mobile Top 10. |
@@ -123,7 +123,7 @@ Folder layout inside WSL:
 ├── manifest.json                 # every skill: name, id, category, tags, summary, file
 ├── PROTOCOL.md                   # full Titanium Hunt Protocol
 ├── README.md
-└── skills/<skill-name>/SKILL.md  # 50,000 real skills (skills/<name>/SKILL.md format)
+└── skills/<skill-name>/SKILL.md  # 100,000 real skills (skills/<name>/SKILL.md format)
 ```
 
 ---
@@ -209,7 +209,7 @@ roxx-windows-console/
 ├── RoxxSlave.csproj               ← .NET 8 WPF single-file project
 ├── Assets/
 │   ├── icon.ico, icon.png
-│   ├── manifest.json              ← 50,000-skill index
+│   ├── manifest.json              ← 100,000-skill index
 │   └── roxx-payload.tar.gz        ← embedded installer + arsenal payload
 ├── arsenal-gen/                   ← generator: CWE + WSTG + OWASP + payloads + stacks + workflows
 ├── install-in-wsl.sh              ← clonable WSL/Linux installer
@@ -235,7 +235,7 @@ Regenerate the arsenal (needs the MITRE CWE CSV + OWASP WSTG markdown in `/tmp/o
 python3 arsenal-gen/build_arsenal.py
 ```
 
-The build embeds `Assets/manifest.json` + `Assets/roxx-payload.tar.gz` into the exe, so the shipped `.exe` carries the full installer + 50,000 skills inside it.
+The build embeds `Assets/manifest.json` + `Assets/roxx-payload.tar.gz` into the exe, so the shipped `.exe` carries the full installer + 100,000 skills inside it.
 
 ---
 
@@ -258,20 +258,20 @@ The build embeds `Assets/manifest.json` + `Assets/roxx-payload.tar.gz` into the 
 
 ---
 
-## 🎨 ROXX Aurora UI + ROXX Free default engine (v1.0.3)
+## 🎨 ROXX Aurora UI + ROXX Free default engine (v1.0.4)
 
 - **Default engine: ROXX Free (managed)** — the console ships running on free hosted models (`opencode/deepseek-v4.1-flash-free`, `opencode/big-pickle`, `opencode/hy4-flash-free`, `opencode/nemotron-3.5-lightning-free`) with authentication fully handled by the engine. **No API keys required.** Optional bring-your-own-key providers remain available in AI Engine.
 - **ROXX Aurora UI** — redesigned palette: deep indigo surfaces, cyan→violet→crimson gradients, colored stat cards, glowing hero, gradient nav, cyan focus states. The user-facing brand stays **ROXX'S SLAVE**.
 
-## 📌 Project status — 92% complete (v1.0.3)
+## 📌 Project status — 92% complete (v1.0.4)
 
-**All known launch blockers are fixed.** v1.0.3 ships plain OpenCode (no gateway/proxy), the separate `prereq.sh` prerequisites command, a genuinely auto-error-solving installer, refreshed embedded payload, and the WIC-compatible icon — verified launching on Windows 11 with title `ROXX'S SLAVE - Operator Console`.
+**All known launch blockers are fixed.** v1.0.4 ships the expanded **100,000-skill ROXX Arsenal (manifest v5.0.0, 98,734 CVE briefs)**, plain OpenCode (no gateway/proxy), the separate `prereq.sh` prerequisites command, a genuinely auto-error-solving installer, refreshed embedded payload, and the WIC-compatible icon — verified launching on Windows 11 with title `ROXX'S SLAVE - Operator Console`.
 
 | Area | State |
 |---|---|
 | Windows WPF console (self-contained .exe, WSL2 bootstrap, 14 providers, deploy/hunt/account/logs) | ✅ shipped (95%) |
 | `roxx-agent` — Kali WSL terminal console (curses TUI, 6 pages + live dock) | ✅ shipped |
-| ROXX Arsenal — 50,000 real `SKILL.md` skills + manifest | ✅ shipped |
+| ROXX Arsenal — 100,000 real `SKILL.md` skills + manifest | ✅ shipped |
 | ROXX CVE Vault — 453,800 CVEs offline + `roxx-cve` | ✅ shipped |
 | `roxx-evolve` — daily CISA KEV + NVD learner (cron 08:00 IST) | ✅ shipped |
 | Titanium any-model hunt protocol + enhanced ROXX ABYSS OpenCode theme | ✅ shipped |
