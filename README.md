@@ -6,7 +6,7 @@
 
 [![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#-windows--one-click-exe)
 [![WSL](https://img.shields.io/badge/WSL2-Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](#-wsl--linux-one-command)
-[![Skills](https://img.shields.io/badge/ARSENAL-50%2C000_SKILLS-E50914?style=for-the-badge&logo=hackthebox&logoColor=white)](#-the-100000-skill-arsenal)
+[![Skills](https://img.shields.io/badge/ARSENAL-100%2C000_SKILLS-E50914?style=for-the-badge&logo=hackthebox&logoColor=white)](#-the-100000-skill-arsenal)
 [![Release](https://img.shields.io/github/v/release/mihirshishulkar-SCOPEX/roxx-windows-console?style=for-the-badge&color=E50914)](https://github.com/mihirshishulkar-SCOPEX/roxx-windows-console/releases/latest)
 
 **One click. Create account. Run it. — the dead beast is armed.**
