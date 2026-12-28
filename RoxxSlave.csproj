@@ -11,12 +11,12 @@
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <AssemblyName>ROXX-Slave-Console</AssemblyName>
     <RootNamespace>RoxxSlave</RootNamespace>
-    <Version>1.0.0</Version>
-    <FileVersion>1.0.0.0</FileVersion>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Version>1.0.2</Version>
+    <FileVersion>1.0.2.0</FileVersion>
+    <AssemblyVersion>1.0.2.0</AssemblyVersion>
     <Company>Scope X / Mihir Shishulkar</Company>
     <Product>ROXX'S SLAVE Operator Console</Product>
-    <Description>Autonomous AI security research console — WSL bootstrapper, AI engine and 1,264-skill arsenal.</Description>
+    <Description>Autonomous AI security research console — WSL bootstrapper, AI engine and 50,000-skill arsenal.</Description>
     <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
